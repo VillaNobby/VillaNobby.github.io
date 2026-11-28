@@ -1,75 +1,35 @@
 {
-  "updated": "28 October 2026",
-  "period": "Late October 2026",
-  "intro": "This weekend&apos;s Gold Coast Greek Festival fills HOTA Parklands with Greek food, dancing and live music &mdash; with fireworks over Evandale Lake on Saturday evening &mdash; a joyful opener to the season. Sunday also brings the Red Hot Summer Tour to Coolangatta Beach, headlined by a long-awaited reunion of Australian Crawl alongside Men At Work and Birds of Tokyo. The weeks ahead are equally well-stocked: the Pan Pacific Masters Games draw 16,000-plus athletes from 30 nations (6&ndash;15 November), World Supercross comes to Cbus Super Stadium on the 21st, and December opens with the Ministry of Sound Summer Dance Festival and Christmas Carol Goes Wrong at HOTA.",
-  "topPicksTitle": "Top Things To Do This Week (28 Oct – 4 Nov)",
+  "updated": "28 November 2026",
+  "period": "Late November 2026",
+  "intro": "December arrives at HOTA in full festive colour &mdash; Christmas Carol Goes Wrong opens its strictly limited Gold Coast season, and the Ministry of Sound Summer Dance Festival takes over the parklands with three stages on Friday 4 December. The weekend brings André Rieu&apos;s Christmas concert program, and the Sunday Farmers &amp; Artisan Market remains the gentlest way to begin a week on the coast. Further ahead, Broadbeach Mall becomes a gingerbread village from 14&ndash;20 December, HOTA hosts its Christmas Twilight Markets and Christmas Comedy Gala, and the year closes with fireworks over Kurrawa Park.",
+  "topPicksTitle": "Top Things To Do This Week (28 Nov – 5 Dec)",
   "topPicks": [
-    {
-      "date": "Saturday 31 October – Sunday 1 November · HOTA Parklands",
-      "name": "Gold Coast Greek Festival",
-      "desc": "Two days of Greek food, live music, traditional dancing and celebrity chef demos in HOTA Parklands &mdash; with a spectacular fireworks display over Evandale Lake on Saturday evening. George Calombaris, Vikki Moursellas and Anna Polyviou headline the cooking program. Children 13 and under need a child ticket.",
-      "href": "https://hota.com.au/events/gold-coast-greek-festival-2026"
-    },
-    {
-      "date": "Sunday 1 November · Coolangatta Beach",
-      "name": "Red Hot Summer Tour &mdash; Australian Crawl Reunion",
-      "desc": "Australian Crawl reunite on stage for the first time in 40 years &mdash; James Reyne, Simon Binks and David Reyne back together at Coolangatta Beach, with Men At Work, Birds of Tokyo, Eskimo Joe and more on the bill. An outdoor summer concert not to be missed.",
-      "href": "https://redhotsummertour.com.au"
-    },
-    {
-      "date": "Tuesday 3 November · Gold Coast Turf Club, Bundall",
-      "name": "Melbourne Cup Day",
-      "desc": "The race that stops the nation, celebrated trackside at Aquis Park with live local racing, the Cup broadcast on big screens, and a full day of hospitality and entertainment from 9 am to 5:30 pm.",
-      "href": "https://experiencegoldcoast.com/events/melbourne-cup-day-at-gold-coast-turf-club"
-    },
     {
       "date": "Every Sunday · HOTA Parklands",
       "name": "HOTA Farmers &amp; Artisan Market",
       "desc": "A beloved Sunday morning ritual &mdash; fresh produce, artisan food, boutique fashion and handcrafted goods from 6 am to 11:30 am in the HOTA precinct, with live music and community acts. Free entry.",
       "href": "https://experiencegoldcoast.com/events/hota-farmers-and-artisan-market"
+    },
+    {
+      "date": "Until Saturday 12 December · HOTA",
+      "name": "Christmas Carol Goes Wrong",
+      "desc": "Mischief&apos;s chaotically cheerful take on A Christmas Carol, from the team behind The Play That Goes Wrong, plays a strictly limited Gold Coast season as part of Christmas at HOTA.",
+      "href": "https://hota.com.au/events/christmas-at-hota"
+    },
+    {
+      "date": "Friday 4 December · HOTA Parklands",
+      "name": "Ministry of Sound Summer Dance Festival",
+      "desc": "Three stages spread through the parklands around the lake, a silent disco under the trees and an orchestral headline set from the Ministry of Sound Orchestra. 18+, gates from 4 pm &mdash; listed as selling fast, so check availability.",
+      "href": "https://hota.com.au/whats-on/live/festivals-and-series/ministry-of-sound-summer-dance-festival"
+    },
+    {
+      "date": "Saturday 5 – Sunday 6 December · HOTA",
+      "name": "André Rieu&apos;s Christmas Concert: Let It Snow",
+      "desc": "André Rieu&apos;s 2026 Christmas concert program comes to HOTA for one festive weekend &mdash; part of the Christmas at HOTA season of shows, films and dining.",
+      "href": "https://hota.com.au/events/christmas-at-hota"
     }
   ],
   "events": [
-    {
-      "date": "31 October – 1 November · HOTA Parklands",
-      "name": "Gold Coast Greek Festival",
-      "desc": "An inaugural weekend festival bringing 10,000 visitors to HOTA Parklands for Greek food, traditional dance, cooking demos from celebrity chefs George Calombaris and Anna Polyviou, live music and a Saturday night fireworks finale over Evandale Lake. The Evzones Collection photography exhibition runs both days.",
-      "location": "HOTA Parklands, Surfers Paradise · 10 min drive",
-      "cost": "Ticketed",
-      "href": "https://hota.com.au/events/gold-coast-greek-festival-2026",
-      "img": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Sunday 1 November · Coolangatta Beach",
-      "name": "Red Hot Summer Tour",
-      "desc": "Australian Crawl reunite for the first time in 40 years at this massive outdoor concert on Coolangatta Beach &mdash; James Reyne, Simon Binks and David Reyne back together, with Men At Work, Birds of Tokyo, Eskimo Joe, Boom Crash Opera and Killing Heidi&apos;s Ella Hooper rounding out the bill.",
-      "location": "Coolangatta Beach · 25 min drive",
-      "cost": "Ticketed",
-      "href": "https://redhotsummertour.com.au",
-      "img": "https://images.unsplash.com/photo-1540039155733-5bb30b4f13ce?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Tuesday 3 November · Gold Coast Turf Club",
-      "name": "Melbourne Cup Day",
-      "desc": "The race that stops the nation, celebrated trackside at Aquis Park &mdash; live local racing, the Cup on big screens, premium hospitality and trackside entertainment from 9 am to 5:30 pm. Multiple venues across the Gold Coast also host Cup Day events ranging from rooftop cocktail parties to lawn picnics.",
-      "location": "Gold Coast Turf Club, Bundall · 15 min drive",
-      "cost": "Ticketed",
-      "href": "https://experiencegoldcoast.com/events/melbourne-cup-day-at-gold-coast-turf-club",
-      "img": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "6 – 15 November · Gold Coast citywide",
-      "name": "Pan Pacific Masters Games",
-      "desc": "Over 16,000 athletes from 30+ countries compete across 42 sports in this massive biennial Masters Games &mdash; anchored at the Gold Coast Convention Centre in Broadbeach with competition spread citywide. Spectating is free at many venues across the Gold Coast.",
-      "location": "Gold Coast Convention Centre, Broadbeach &amp; citywide · 15 min drive",
-      "cost": "Free entry",
-      "href": "https://mastersgames.com.au/",
-      "img": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&h=360&fit=crop"
-    },
     {
       "date": "Every Sunday · HOTA Parklands",
       "name": "HOTA Farmers &amp; Artisan Market",
@@ -81,24 +41,14 @@
       "fallback": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=360&fit=crop"
     },
     {
-      "date": "Saturday 21 November · Cbus Super Stadium, Robina",
-      "name": "FIM World Supercross Australian GP",
-      "desc": "Round four of the 2026 FIM World Supercross Championship comes to Cbus Super Stadium &mdash; the world&apos;s best riders on an indoor dirt track built inside the stadium, with a night format and full support program. One of the Gold Coast&apos;s most spectacular sporting nights.",
-      "location": "Cbus Super Stadium, Robina · 20 min drive",
+      "date": "Until Saturday 12 December · HOTA",
+      "name": "Christmas Carol Goes Wrong",
+      "desc": "Mischief&apos;s beloved festive comedy comes to HOTA for a strictly limited Gold Coast season before heading to the Sydney Opera House. A chaotically cheerful take on A Christmas Carol from the team behind The Play That Goes Wrong &mdash; guaranteed laughter for the whole family.",
+      "location": "HOTA, Surfers Paradise · 10 min drive",
       "cost": "Ticketed",
-      "href": "https://experiencegoldcoast.com/events/fim-world-supercross-australian-gp",
-      "img": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Tuesday 24 November · People First Stadium, Carrara",
-      "name": "Australia v England &mdash; 2nd T20I",
-      "desc": "The second match of a five-game T20I series between Australia and England at People First Stadium in Carrara &mdash; 6:15 pm local start. Part of England&apos;s full summer tour of Australia comprising three ODIs and five T20 internationals.",
-      "location": "People First Stadium, Carrara · 20 min drive",
-      "cost": "Ticketed",
-      "href": "https://www.cricketaustralia.com.au",
-      "img": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=360&fit=crop"
+      "href": "https://hota.com.au/events/christmas-at-hota",
+      "img": "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=360&fit=crop"
     },
     {
       "date": "Friday 4 December · HOTA Parklands",
@@ -111,24 +61,74 @@
       "fallback": "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=600&h=360&fit=crop"
     },
     {
-      "date": "4 – 12 December · HOTA",
-      "name": "Christmas Carol Goes Wrong",
-      "desc": "Mischief&apos;s beloved festive comedy comes to HOTA for a strictly limited Gold Coast season before heading to the Sydney Opera House. A chaotically cheerful take on A Christmas Carol from the team behind The Play That Goes Wrong &mdash; guaranteed laughter for the whole family.",
+      "date": "5 – 6 December · HOTA",
+      "name": "André Rieu&apos;s Christmas Concert: Let It Snow",
+      "desc": "The King of the Waltz brings his 2026 Christmas concert program, Let It Snow, to HOTA for one festive weekend &mdash; a highlight of the Christmas at HOTA season.",
       "location": "HOTA, Surfers Paradise · 10 min drive",
       "cost": "Ticketed",
-      "href": "https://hota.com.au/events?category=theatre",
-      "img": "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=360&fit=crop"
+      "href": "https://hota.com.au/events/christmas-at-hota",
+      "img": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Wednesday 9 December · HOTA",
+      "name": "Dangerous Distractions Unwrapped",
+      "desc": "A festive cabaret evening at HOTA, part of the Christmas at HOTA program of shows, films and dining running through to Christmas Day.",
+      "location": "HOTA, Surfers Paradise · 10 min drive",
+      "cost": "Ticketed",
+      "href": "https://hota.com.au/events/christmas-at-hota",
+      "img": "https://images.unsplash.com/photo-1540039155733-5bb30b4f13ce?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "14 – 20 December · Broadbeach Mall",
+      "name": "Christmas in Broadbeach",
+      "desc": "Broadbeach Mall becomes a gingerbread village for a week of free festive fun for the whole family. Some workshops require booking.",
+      "location": "Broadbeach Mall, Broadbeach · 10 min drive",
+      "cost": "Free entry",
+      "href": "https://brisbanekids.com.au/event/christmas-in-broadbeach/",
+      "img": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Friday 18 December · HOTA Theatre 1",
+      "name": "Christmas Comedy Gala",
+      "desc": "HOTA&apos;s inaugural Christmas Comedy Gala gathers an all-star line-up of Australian comedians, hosted by Brisbane comedian Emma Holland. Tickets from $69.",
+      "location": "HOTA, Surfers Paradise · 10 min drive",
+      "cost": "Ticketed",
+      "href": "https://corporate.experiencegoldcoast.com/about-us/news/hota-unwraps-christmas-comedy-gala-with-all-star-australian-comedian-line-up",
+      "img": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Sunday 20 December · HOTA",
+      "name": "The Royal Ballet: The Nutcracker",
+      "desc": "The Royal Ballet&apos;s The Nutcracker &mdash; the quintessential Christmas ballet &mdash; on the program at HOTA as part of its Christmas season.",
+      "location": "HOTA, Surfers Paradise · 10 min drive",
+      "cost": "Ticketed",
+      "href": "https://hota.com.au/events/christmas-at-hota",
+      "img": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&h=360&fit=crop"
     },
     {
       "date": "Sunday 20 December · HOTA Parklands",
       "name": "HOTA Christmas Twilight Markets",
-      "desc": "A special festive edition of the HOTA community markets &mdash; artisan gift stalls, seasonal produce, food and drink vendors and live entertainment in the HOTA parklands as the Christmas season arrives. A lovely evening out ten minutes from the villa.",
+      "desc": "A special festive edition of the HOTA community markets from 4 pm to 9 pm &mdash; artisan gift stalls, seasonal produce, food and drink vendors, live music and a visit from Santa in the HOTA parklands. A lovely evening out ten minutes from the villa.",
       "location": "HOTA Parklands, Surfers Paradise · 10 min drive",
       "cost": "Free entry",
-      "href": "https://hota.com.au/whats-on",
+      "href": "https://experiencegoldcoast.com/events/hota-christmas-twilight-markets",
       "img": "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&h=360&fit=crop",
       "fallback": "https://images.unsplash.com/photo-1477233534935-f5e6fe7c1159?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Thursday 31 December · Kurrawa Park, Broadbeach",
+      "name": "New Year&apos;s Eve in Broadbeach",
+      "desc": "The Gold Coast farewells the year with an early-evening family fireworks display and the big midnight countdown over the Broadbeach skyline, with entertainment across Kurrawa Park.",
+      "location": "Kurrawa Park, Broadbeach · 10 min drive",
+      "cost": "Free entry",
+      "href": "https://experiencegoldcoast.com/events/new-years-eve-in-broadbeach",
+      "img": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&h=360&fit=crop"
     }
   ]
 }
