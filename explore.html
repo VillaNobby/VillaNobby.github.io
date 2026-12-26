@@ -89,6 +89,7 @@
  .dtab { padding: 10px 22px; background: var(--cream); border: none; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); transition: all 0.2s; }
  .dtab.active { background: var(--forest); color: var(--cream); }
  .dtab:hover:not(.active) { background: var(--blush); color: var(--ink); }
+ .dining-empty { text-align: center; font-size: 0.85rem; color: var(--mist); padding: 24px 0; }
  .dining-panel { display: none; }
  .dining-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
  .dining-card { padding: 20px; border: 1px solid var(--border); transition: box-shadow 0.2s; display: flex; flex-direction: column; justify-content: center; min-height: 100px; }
@@ -384,7 +385,7 @@ Follow @krunchcluck</a>
 <section class="local-map" id="map">
 <div class="eyebrow">Find Your Way</div>
 <h2>Your neighbourhood,<br>at a glance</h2>
-<p class="map-intro">Villa Nobby sits in Miami's quiet beachside pocket, with North Burleigh Beach a ten-minute stroll away and the best of the Gold Coast within a short drive. The dashed ring marks roughly ten minutes on foot.</p>
+<p class="map-intro">Villa Nobby sits in Miami's quiet beachside pocket, with North Burleigh Beach an eight-minute stroll away and the best of the Gold Coast within a short drive. The dashed ring marks roughly ten minutes on foot.</p>
 <div class="map-chips" id="mapChips" role="group" aria-label="Filter map pins">
 <button class="map-chip active" data-cat="all"><i style="background:var(--forest)"></i>All</button>
 <button class="map-chip" data-cat="cafe"><i style="background:#c49a52"></i>Caf&eacute;s &amp; Sweets</button>
@@ -394,7 +395,7 @@ Follow @krunchcluck</a>
 <button class="map-chip" data-cat="sight"><i style="background:#8a7d6a"></i>Markets &amp; Sights</button>
 </div>
 <div id="guideMap" aria-label="Map of Villa Nobby's neighbourhood with host-picked places"></div>
-<div class="map-note">Villa location shown approximately — the exact address is shared on booking. Gold-ringed dots are our <strong>&#9829; host picks</strong>. Hover or tap any dot; pin positions come from OpenStreetMap.</div>
+<div class="map-note">Villa location shown approximately — the exact address is shared on booking. Gold-ringed dots are our <strong>&#9829; host picks</strong>. Hover or tap any dot; pin positions are approximate.</div>
 </section>
 
 <!-- ===== DINING GUIDE ===== -->
@@ -405,6 +406,7 @@ Follow @krunchcluck</a>
 <button class="dtab active" onclick="showDining('breakfast',this)">Breakfast &amp; Caf&eacute;s</button>
 <button class="dtab" onclick="showDining('lunch',this)">Lunch</button>
 <button class="dtab" onclick="showDining('dinner',this)">Dinner</button>
+<button class="dtab" onclick="showDining('special',this)">Special Occasion</button>
 <button class="dtab" onclick="showDining('drinks',this)">Drinks</button>
 <button class="dtab" onclick="showDining('dessert',this)">Dessert</button>
 </div>
@@ -428,11 +430,12 @@ Follow @krunchcluck</a>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/bsktcafe/" target="_blank" rel="noopener">BSKT</a></div><div class="dining-type">Breakfast / Caf&eacute;</div><div class="dining-dist">2.2km &middot; 5 min drive</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/buoy.cafe/" target="_blank" rel="noopener">Buoy</a></div><div class="dining-type">Breakfast / Caf&eacute;</div><div class="dining-dist">2.3km &middot; 6 min drive</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/theholliday.coffee/" target="_blank" rel="noopener">The Holliday Coffee</a></div><div class="dining-type">Breakfast / Caf&eacute;</div><div class="dining-dist">2.6km &middot; 5 min drive</div></div>
-<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/bobbybangsgc/" target="_blank" rel="noopener">Bobby Bang&#39;s</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Breakfast / Caf&eacute;</div><div class="dining-dist">2.3km &middot; 6 min drive</div><div class="pick-note">Punchy brunch plates with an Asian twist.</div></div>
 <div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/prettyhandsome_gc/" target="_blank" rel="noopener">Pretty Handsome</a></div><div class="dining-type">Breakfast / Lunch / Caf&eacute;</div><div class="dining-dist">550m &middot; 8 min walk</div></div>
 <div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/caffeinekings/" target="_blank" rel="noopener">Caffeine Kings</a></div><div class="dining-type">Breakfast / Lunch / Caf&eacute;</div><div class="dining-dist">550m &middot; 8 min walk</div></div>
 <div class="dining-card host-pick" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/acescoffee.miami/" target="_blank" rel="noopener">Ace&#39;s Coffee</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Breakfast / Coffee</div><div class="dining-dist">350m &middot; 4 min walk</div><div class="pick-note">The closest coffee to the villa — barely four minutes from your door.</div></div>
 <div class="dining-card host-pick" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/dalas_kitchen/" target="_blank" rel="noopener">Dalas Kitchen - Salad Bar</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Breakfast</div><div class="dining-dist">450m &middot; 5 min walk</div><div class="pick-note">Built-to-order salads and honest breakfasts — fresh and fast.</div></div>
+<div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/kostelmilkbar/" target="_blank" rel="noopener">Kostel Milk Bar</a></div><div class="dining-type">Bakery / Caf&eacute;</div><div class="dining-dist">1.1km &middot; 15 min walk</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name">Common Supply</div><div class="dining-type">Breakfast / Wellness Caf&eacute;</div><div class="dining-dist">2km &middot; 4 min drive</div></div>
 </div>
 
 <!-- LUNCH -->
@@ -450,6 +453,10 @@ Follow @krunchcluck</a>
 <div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/streetfryer/" target="_blank" rel="noopener">Street Fryer</a></div><div class="dining-type">Lunch / Thai</div><div class="dining-dist">400m &middot; 6 min walk</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/morethai.restaurants/" target="_blank" rel="noopener">More Thai At Nobby</a></div><div class="dining-type">Lunch / Thai</div><div class="dining-dist">2km &middot; 4 min drive</div></div>
 <div class="dining-card host-pick" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/blendgreenness/" target="_blank" rel="noopener">Blend Greenness</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Lunch / Sandwiches</div><div class="dining-dist">450m &middot; 6 min walk</div><div class="pick-note">Fresh juices, matcha clouds and Asian-inspired sandos — our green corner of Miami.</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/thisbowl_au/" target="_blank" rel="noopener">THISBOWL Nobby Beach</a></div><div class="dining-type">Lunch / Asian Bowls</div><div class="dining-dist">2km &middot; 4 min drive</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/thisbowl_au/" target="_blank" rel="noopener">THISBOWL Burleigh</a></div><div class="dining-type">Lunch / Asian Bowls</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
+<div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/paradise_fish_shop/" target="_blank" rel="noopener">Paradise Fish Shop</a></div><div class="dining-type">Lunch / Dinner / Fish &amp; Chips</div><div class="dining-dist">1.1km &middot; 15 min walk</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/burrataboy.gc/" target="_blank" rel="noopener">Burrata Boy</a></div><div class="dining-type">Lunch / Focaccia &amp; Burrata</div><div class="dining-dist">2.8km &middot; 5 min drive</div></div>
 </div>
 
 <!-- DINNER -->
@@ -461,17 +468,33 @@ Follow @krunchcluck</a>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/norte.restaurant/" target="_blank" rel="noopener">Norte</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Latin American</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Latin American flavours with serious charcoal-grill energy.</div></div>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/eska.seafood/" target="_blank" rel="noopener">Eska</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Seafood</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Seafood with real finesse on the Nobby strip.</div></div>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/haven_burleighheads/" target="_blank" rel="noopener">Haven Restaurant</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Seafood</div><div class="dining-dist">2.2km &middot; 5 min drive</div><div class="pick-note">Our pick for a special-occasion seafood dinner.</div></div>
-<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/lars.barandgrill/" target="_blank" rel="noopener">Lars</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Steakhouse</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Steak done properly — settle in for the night.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/lars.barandgrill/" target="_blank" rel="noopener">Lars</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Steakhouse</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Steak done properly. Settle in for the night.</div></div>
 <div class="dining-card host-pick" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/tidebarandkitchen/" target="_blank" rel="noopener">Tide Bar &amp; Kitchen</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Thai</div><div class="dining-dist">550m &middot; 8 min walk</div><div class="pick-note">Modern Thai with a lovely evening vibe, an easy stroll away.</div></div>
-<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/imrickshores/" target="_blank" rel="noopener">Rick Shores</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Fine Dining / Asian Fusion</div><div class="dining-dist">2.2km &middot; 5 min drive</div><div class="pick-note">The bucket-list dinner — beachfront Asian fine dining. Book ahead.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/imrickshores/" target="_blank" rel="noopener">Rick Shores</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Fine Dining / Asian Fusion</div><div class="dining-dist">2.2km &middot; 5 min drive</div><div class="pick-note">The bucket-list dinner: beachfront Asian fine dining. Book ahead.</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/limlayrestaurant/" target="_blank" rel="noopener">Limlay Thai</a></div><div class="dining-type">Lunch / Thai</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/maman_barkitchen/" target="_blank" rel="noopener">Maman Bar &amp; Kitchen</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Mediterranean</div><div class="dining-dist">2.1km &middot; 5 min drive</div><div class="pick-note">Mediterranean plates made for long dinners.</div></div>
-<div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/lightyearsasiandiner/" target="_blank" rel="noopener">Light Years</a></div><div class="dining-type">Modern Asian Fusion</div><div class="dining-dist">350m &middot; 5 min walk</div></div>
+<div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/lightyearsasiandiner/" target="_blank" rel="noopener">Light Years</a></div><div class="dining-type">Modern Asian Fusion</div><div class="dining-dist">1km &middot; 13 min walk</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/jimmywahs.burleigh/" target="_blank" rel="noopener">Jimmy Wah&#39;s</a></div><div class="dining-type">Modern Asian Fusion</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/babymama_bymamasan/" target="_blank" rel="noopener">Baby Mama</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Modern Asian Fusion</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Playful modern Asian, made for sharing.</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/conkabar/" target="_blank" rel="noopener">ConkaBar</a></div><div class="dining-type">Dinner / Mexican</div><div class="dining-dist">2.1km &middot; 7 min drive</div></div>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/shotodining/" target="_blank" rel="noopener">Shoto</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Japanese</div><div class="dining-dist">2.1km &middot; 7 min drive</div><div class="pick-note">Refined modern Japanese — beautiful plates, book ahead.</div></div>
-<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/bistro_margaux/" target="_blank" rel="noopener">Bistro Margaux</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / French Bistro</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Classic French bistro fare — steak frites and a proper wine list.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/bistro_margaux/" target="_blank" rel="noopener">Bistro Margaux</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / French Bistro</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Classic French bistro fare, with steak frites and a proper wine list.</div></div>
+<div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/sylvsitalian/" target="_blank" rel="noopener">Sylv&#39;s</a></div><div class="dining-type">Dinner / Italian Pizza</div><div class="dining-dist">950m &middot; 13 min walk</div></div>
+<div class="dining-card" data-distance="walk"><div class="dining-name">Little Itoshin</div><div class="dining-type">Dinner / Japanese</div><div class="dining-dist">950m &middot; 13 min walk</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name">Franc Jrs Nobby</div><div class="dining-type">Dinner / Pizza</div><div class="dining-dist">2km &middot; 4 min drive</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/restaurantlabart/" target="_blank" rel="noopener">Restaurant Labart</a></div><div class="dining-type">Dinner / Modern European</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
+</div>
+
+<!-- SPECIAL OCCASION (these venues also sit in their usual tab) -->
+<div class="dining-panel" id="panel-special">
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/imrickshores/" target="_blank" rel="noopener">Rick Shores</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Fine Dining / Asian Fusion</div><div class="dining-dist">2.2km &middot; 5 min drive</div><div class="pick-note">The bucket-list dinner: beachfront Asian fine dining. Book ahead.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/norte.restaurant/" target="_blank" rel="noopener">Norte</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Latin American</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Latin American flavours with serious charcoal-grill energy.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/haven_burleighheads/" target="_blank" rel="noopener">Haven Restaurant</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Seafood</div><div class="dining-dist">2.2km &middot; 5 min drive</div><div class="pick-note">Our pick for a special-occasion seafood dinner.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/litoburleighheads/" target="_blank" rel="noopener">Lito</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Coastal Italian</div><div class="dining-dist">2.2km &middot; 5 min drive</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/restaurantlabart/" target="_blank" rel="noopener">Restaurant Labart</a></div><div class="dining-type">Dinner / Modern European</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/lars.barandgrill/" target="_blank" rel="noopener">Lars</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / Steakhouse</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Steak done properly. Settle in for the night.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/bistro_margaux/" target="_blank" rel="noopener">Bistro Margaux</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Dinner / French Bistro</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Classic French bistro fare, with steak frites and a proper wine list.</div></div>
+<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/sueno.rooftop/" target="_blank" rel="noopener">Sueno Rooftop</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Cocktail Bar</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">Sundowners with ocean air.</div></div>
 </div>
 
 <!-- DRINKS -->
@@ -490,6 +513,7 @@ Follow @krunchcluck</a>
 <div class="dining-card" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/north_burleighslsc_supporters/" target="_blank" rel="noopener">North Burleigh Surf Club</a></div><div class="dining-type">Pub / Dinner</div><div class="dining-dist">650m &middot; 9 min walk</div></div>
 <div class="dining-card" data-distance="walk"><div class="dining-name">Miami Tavern</div><div class="dining-type">Pub / Dinner</div><div class="dining-dist">850m &middot; 12 min walk</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/palomawinebar/" target="_blank" rel="noopener">Paloma Wine Bar</a></div><div class="dining-type">Wine Bar</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
+<div class="dining-card" data-distance="drive"><div class="dining-name">Salt Nobby Beach</div><div class="dining-type">Pub / Dinner</div><div class="dining-dist">2km &middot; 4 min drive</div></div>
 </div>
 
 <!-- DESSERT -->
@@ -498,10 +522,10 @@ Follow @krunchcluck</a>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/iloveyochi/" target="_blank" rel="noopener">Yo-Chi</a></div><div class="dining-type">Froyo</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
 <div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/gelatogemelli/" target="_blank" rel="noopener">Gelato Gemelli</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Gelato</div><div class="dining-dist">2km &middot; 4 min drive</div><div class="pick-note">The best gelato on the Coast — trust us on the pistachio.</div></div>
 <div class="dining-card host-pick" data-distance="walk"><div class="dining-name"><a href="https://www.instagram.com/albaciogelatonaturale/" target="_blank" rel="noopener">Al Bacio Gelato</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Gelato</div><div class="dining-dist">1.2km &middot; 15 min walk</div><div class="pick-note">Gelato naturale worth the beach walk.</div></div>
-<div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/scoopgelati/" target="_blank" rel="noopener">Scoop Gelati</a></div><div class="dining-type">Gelato</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
 <div class="dining-card" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/burleighgelatoco/" target="_blank" rel="noopener">Burleigh Gelato Co.</a></div><div class="dining-type">Gelato</div><div class="dining-dist">2.1km &middot; 5 min drive</div></div>
-<div class="dining-card host-pick" data-distance="drive"><div class="dining-name"><a href="https://www.instagram.com/frankiesgelato/" target="_blank" rel="noopener">Frankies Gelato</a> <span class="pick-badge">&#9829; Host Pick</span></div><div class="dining-type">Gelato</div><div class="dining-dist">2.1km &middot; 7 min drive</div><div class="pick-note">Small-batch gelato worth the detour — flavours change, quality never.</div></div>
+<div class="dining-card" data-distance="walk"><div class="dining-name">Belloni Gelato</div><div class="dining-type">Gelato</div><div class="dining-dist">450m &middot; 5 min walk</div></div>
 </div>
+<p class="dining-empty" id="diningEmpty" role="status" hidden></p>
 </section>
 
 <div class="book-bridge">
@@ -843,6 +867,7 @@ function showDining(panel, el) {
   filterBtns[0].classList.add('active');
   var cards = document.getElementById('panel-' + panel).querySelectorAll('.dining-card');
   for (var i = 0; i < cards.length; i++) { cards[i].style.display = ''; }
+  document.getElementById('diningEmpty').hidden = true;
 }
 
 /* ===== SHOW MORE TOGGLE (mobile) ===== */
@@ -895,13 +920,15 @@ function filterDistance(type, el) {
   var activePanel = document.querySelector('.dining-panel.active');
   if (!activePanel) return;
   var cards = activePanel.querySelectorAll('.dining-card');
+  var shown = 0;
   for (var i = 0; i < cards.length; i++) {
-    if (type === 'all') {
-      cards[i].style.display = '';
-    } else {
-      cards[i].style.display = (cards[i].getAttribute('data-distance') === type) ? '' : 'none';
-    }
+    var match = type === 'all' || cards[i].getAttribute('data-distance') === type;
+    cards[i].style.display = match ? '' : 'none';
+    if (match) shown++;
   }
+  var empty = document.getElementById('diningEmpty');
+  empty.textContent = type === 'walk' ? 'These ones are all a short drive away. Tap All to see them.' : 'These ones are all within walking distance. Tap All to see them.';
+  empty.hidden = shown > 0;
 }
 </script>
 <!-- MailerLite Newsletter Popup -->
@@ -1004,7 +1031,7 @@ document.addEventListener('DOMContentLoaded', function () {
     beach: { color: '#5b7f8f', label: 'Beaches & Nature' },
     sight: { color: '#8a7d6a', label: 'Markets & Sights' }
   };
-  // [category, name, lat, lng, note, google-maps query] — all positions OSM-verified
+  // [category, name, lat, lng, note, google-maps query, host pick] (positions from OSM; the last twelve venue pins from Google Maps, Dec 2026)
   var pins = [
     ['cafe', 'Paddock Bakery', -28.07693, 153.44427, 'Bakery / Café \u00b7 650m walk', 'Paddock Bakery Gold Coast', 1],
     ['cafe', 'Tarte Bakery & Café', -28.08847, 153.44984, 'Bakery / Café \u00b7 2.1km drive', 'Tarte Bakery & Café Gold Coast', 1],
@@ -1037,13 +1064,25 @@ document.addEventListener('DOMContentLoaded', function () {
     ['rest', 'Baby Mama', -28.05821, 153.4381, 'Modern Asian Fusion \u00b7 2km drive', 'Baby Mama Gold Coast', 1],
     ['bar', 'North Burleigh Surf Club', -28.07412, 153.44633, 'Pub / Dinner \u00b7 650m walk', 'North Burleigh Surf Club Gold Coast', 0],
     ['bar', 'Miami Tavern', -28.07271, 153.44514, 'Pub / Dinner \u00b7 850m walk', 'Miami Tavern Gold Coast', 0],
+    ["cafe", "Kostel Milk Bar", -28.08139, 153.44673, "Bakery / Café · 1.1km walk", "Kostel Milk Bar Burleigh Heads", 0],
+    ["cafe", "Belloni Gelato", -28.07404, 153.44399, "Gelato · 450m walk", "Belloni Gelato Miami Gold Coast", 0],
+    ["cafe", "Common Supply", -28.05943, 153.43855, "Breakfast / Wellness Café · 2km drive", "Common Supply Nobby Beach Gold Coast", 0],
+    ["rest", "THISBOWL Nobby Beach", -28.05978, 153.43826, "Asian Bowls · 2km drive", "THISBOWL Nobby Beach", 0],
+    ["rest", "THISBOWL Burleigh", -28.08957, 153.45149, "Asian Bowls · 2.1km drive", "THISBOWL Burleigh Heads", 0],
+    ["rest", "Paradise Fish Shop", -28.08145, 153.44674, "Fish & Chips · 1.1km walk", "Paradise Fish Shop Burleigh Heads", 0],
+    ["rest", "Sylv's", -28.07382, 153.43405, "Italian Pizza · 950m walk", "Sylv's Miami Gold Coast", 0],
+    ["rest", "Little Itoshin", -28.0738, 153.43363, "Japanese · 950m walk", "Little Itoshin Miami Gold Coast", 0],
+    ["rest", "Franc Jrs Nobby", -28.05973, 153.43838, "Pizza · 2km drive", "Franc Jrs Nobby Beach", 0],
+    ["rest", "Restaurant Labart", -28.0896, 153.44959, "Modern European · 2.1km drive", "Restaurant Labart Burleigh Heads", 0],
+    ["rest", "Burrata Boy", -28.05441, 153.43794, "Focaccia & Burrata · 2.8km drive", "Burrata Boy Mermaid Beach", 0],
+    ["bar", "Salt Nobby Beach", -28.05824, 153.43858, "Pub / Dinner · 2km drive", "Salt Nobby Beach", 0],
     ['beach', 'North Burleigh Lookout', -28.07169, 153.44607, 'Sunrise spot & beach access \u00b7 10 min walk', 'North Burleigh Lookout', 0],
     ['beach', 'Burleigh Head National Park', -28.09397, 153.45825, 'Rainforest ocean-view loop \u00b7 5 min drive', 'Burleigh Head National Park', 0],
     ['beach', 'Tallebudgera Creek', -28.10366, 153.44732, 'Calm swimming & paddleboarding \u00b7 6 min drive', 'Tallebudgera Creek', 0],
     ['sight', 'Miami Marketta', -28.06381, 153.43578, 'Night street-food market, Wed/Fri/Sat \u00b7 3 min drive', 'Miami Marketta', 0],
     ['sight', 'James Street precinct', -28.08932, 153.45074, 'Boutique shopping village \u00b7 5 min drive', 'James Street Burleigh Heads', 0],
-    ['sight', 'HOTA \u2014 Home of the Arts', -28.00012, 153.41746, 'Gallery, gigs & Sunday farmers market \u00b7 10 min drive', 'HOTA Home of the Arts', 0],
-    ['sight', 'Currumbin Wildlife Sanctuary', -28.13740, 153.48495, 'Koalas, kangaroos & lorikeets \u00b7 8 min drive', 'Currumbin Wildlife Sanctuary', 0],
+    ['sight', 'HOTA \u2014 Home of the Arts', -28.00012, 153.41746, 'Gallery, gigs & Sunday farmers market \u00b7 18 min drive', 'HOTA Home of the Arts', 0],
+    ['sight', 'Currumbin Wildlife Sanctuary', -28.13740, 153.48495, 'Koalas, kangaroos & lorikeets \u00b7 15 min drive', 'Currumbin Wildlife Sanctuary', 0],
     ['sight', 'Burleigh Beachside Markets', -28.08743, 153.45192, 'Last Sunday of the month, Justins Park', 'Justins Park Burleigh Heads', 0],
     ['sight', 'The Village Markets', -28.08664, 153.44792, '1st & 3rd Sunday morning', 'The Village Markets Burleigh Heads', 0],
     ['sight', 'Carrara Markets', -28.03105, 153.39040, '300+ stalls every weekend \u00b7 15 min drive', 'Carrara Markets', 0]
