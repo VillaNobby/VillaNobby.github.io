@@ -1,16 +1,136 @@
 {
-  "updated": "2026-10-11T00:00:00.000Z",
+  "updated": "2026-12-26T00:00:00.000Z",
   "rating": 5,
-  "totalReviews": 89,
+  "totalReviews": 107,
   "categories": {
     "cleanliness": 5,
     "accuracy": 5,
     "checkIn": 5,
     "communication": 5,
-    "location": 5,
+    "location": 4.9,
     "value": 5
   },
   "reviews": [
+    {
+      "id": "will-december-2026",
+      "name": "Will",
+      "date": "December 2026",
+      "rating": 5,
+      "text": "Although a quick overnight stay for me, I really enjoyed this place. The host has created a serene and welcoming space in a very innovative way given the size and layout. Would easily recommend to anyone. Also enjoyed an amazing Italian dinner at Bar Monte a couple of minutes walk away."
+    },
+    {
+      "id": "kevin-december-2026",
+      "name": "Kevin",
+      "date": "December 2026",
+      "rating": 5,
+      "text": "We had a fantastic stay at Villa Nobby. The house itself is beautifully renovated and designed. We loved the peacefulness of the yard and especially the outdoor shower. It was clear that every little detail in the home was thoughtfully considered. Location-wise, very walkable to the beach, super close to supermarkets and restaurants and plenty of parking on street. Valentino was amazing with communication. We had clear instructions for locating the property, check-in was as smooth as can be and any questions we did have during our stay was addressed promptly. Thanks Valentino for a spectacular weekend away. Next time we're due for a refresh on the coast we'll definitely come back and stay at Villa Nobby!"
+    },
+    {
+      "id": "jade-december-2026",
+      "name": "Jade",
+      "date": "December 2026",
+      "rating": 5,
+      "text": "Such a lovely stay! The room and location were perfect, and we especially loved the outdoor area. Would definitely recommend for a getaway!"
+    },
+    {
+      "id": "cameron-december-2026",
+      "name": "Cameron",
+      "date": "December 2026",
+      "rating": 5,
+      "text": "Valentino was a fantastic host, very responsive, friendly and welcoming. The place was spotless and offered a great cosy getaway. Local coffee shops, cafes and restaurants are within walking distance. Really enjoyed the stay."
+    },
+    {
+      "id": "kate-december-2026",
+      "name": "Kate",
+      "date": "December 2026",
+      "rating": 5,
+      "text": "We had a great time at Villa Nobby. Valentino was very helpful the whole time we were there and the residence was spectacular. A perfect spot for a girls getaway."
+    },
+    {
+      "id": "nick-november-2026",
+      "name": "Nick",
+      "date": "November 2026",
+      "rating": 5,
+      "text": "Great stay will definitely stay again"
+    },
+    {
+      "id": "bethan-november-2026",
+      "name": "Bethan",
+      "date": "November 2026",
+      "rating": 5,
+      "text": "Thank you Valentino for such a wonderful stay! The place was spotless and nothing makes me happier than a spotless bathroom 😍 Valentino went above and beyond to make sure we had a good stay from easy check in instructions, local recommendations to constant communication and arranging a welcome cocktail. It’s a cosy space but suited our needs for a 2 night stay! 😊"
+    },
+    {
+      "id": "paige-november-2026",
+      "name": "Paige",
+      "date": "November 2026",
+      "rating": 5,
+      "text": "It was incredible!! Valentino was an amazing host and we will definitely be back!"
+    },
+    {
+      "id": "morgan-november-2026",
+      "name": "Morgan",
+      "date": "November 2026",
+      "rating": 5,
+      "text": "It was a joy to stay at Villa Nobby - the space was beautiful (the outdoor shower was especially amazing, oh my!), lot’s of thoughtful inclusions and Valentino’s attentiveness were greatly appreciated!"
+    },
+    {
+      "id": "sienna-november-2026",
+      "name": "Sienna",
+      "date": "November 2026",
+      "rating": 5,
+      "text": "Villa Nobby was the perfect way to end our trip, the space is beautifully maintained with every amenity you could imagine. Valentino made our stay extra special with a personalised card and welcome cocktail to celebrate our engagement. Would definitely recommend!!"
+    },
+    {
+      "id": "david-october-2026",
+      "name": "David",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "This was a wonderful home base for exploring the GC. They were lovely hosts. 10/10, would stay again."
+    },
+    {
+      "id": "itay-october-2026",
+      "name": "Itay",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "By far our best Airbnb experience to date! Valentino exceeded all our expectations with exceptional communication, fantastic local recommendations, and thoughtful complimentary extras that made my partner’s birthday getaway truly special. The property was even better than the photos and absolutely spotless. The location was peaceful and quiet, yet within easy walking distance of the tram, and a beautiful local beach. Valentino genuinely went above and beyond to make our stay memorable, and we couldn’t be more grateful. This was a true five-star experience, and we would recommend this Airbnb without hesitation. We would absolutely love to stay here again!"
+    },
+    {
+      "id": "madeline-october-2026",
+      "name": "Madeline",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "Amazing Airbnb, extremely quiet and private, super comfortable bed. Loved the outdoor shower and so many personalised touches to make it feel like an extra special stay. Great location with excellent cafes and tram stop an easy walk away. Would love to come back."
+    },
+    {
+      "id": "petria-october-2026",
+      "name": "Petria",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "We had an incredible stay! Villa Nobby was beautifully decorated and in a great location. The amenities were excellent, especially the outdoor shower, which was such a highlight! Valentino was a fantastic host and made everything easy. Would definitely recommend staying here!"
+    },
+    {
+      "id": "jess-october-2026",
+      "name": "Jess",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "Villa Nobby was absolutely lovely. Very blissful and peaceful setup. Beautiful amenities and super convenient location. Could have just stayed in the Villa all weekend! Valentino was very helpful in all communications and was kind enough to leave some extra goodies for us too, which was greatly appreciated. Would love to stay again and highly recommend."
+    },
+    {
+      "id": "liao-han-october-2026",
+      "name": "了涵",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "Thank you to Valentino for hosting us. We had a very comfortable and pleasant night. Everything was thoughtfully arranged, the place was clean and tidy, transportation was convenient, and privacy was excellent. The next time I come to GC, I will choose to stay here without hesitation!",
+      "translated": true
+    },
+    {
+      "id": "eilish-october-2026",
+      "name": "Eilish",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "The most curated and thoughful airbnb I have stayed in! Valentino was super responsive and a great host. The spot is so close to the beach, tram and all the good food whilst being very peaceful at night time. Highly reccommend this for a wedding guest stay as we did, or just a great weekend on the Goldie."
+    },
     {
       "id": "ella-october-2026",
       "name": "Ella",
@@ -24,6 +144,13 @@
       "date": "October 2026",
       "rating": 5,
       "text": "Villa Nobby was so cute and beautiful! The styling inside and out was amazing. Would definitely stay there again if we come back to the Gold Coast."
+    },
+    {
+      "id": "doug-october-2026",
+      "name": "Doug",
+      "date": "October 2026",
+      "rating": 5,
+      "text": "We had a great long weekend staying at Villa Nobby. The villa was very private and in a great location walking distance from the tram, the beach and with lots of cafes/bars/restaurants nearby. We really appreciated the additions like a complimentary minibar and the hot outdoor shower. Will definitely stay again - highly recommend!"
     },
     {
       "id": "anita-october-2026",
