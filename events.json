@@ -1,134 +1,134 @@
 {
-  "updated": "28 October 2026",
-  "period": "Late October 2026",
-  "intro": "This weekend&apos;s Gold Coast Greek Festival fills HOTA Parklands with Greek food, dancing and live music &mdash; with fireworks over Evandale Lake on Saturday evening &mdash; a joyful opener to the season. Sunday also brings the Red Hot Summer Tour to Coolangatta Beach, headlined by a long-awaited reunion of Australian Crawl alongside Men At Work and Birds of Tokyo. The weeks ahead are equally well-stocked: the Pan Pacific Masters Games draw 16,000-plus athletes from 30 nations (6&ndash;15 November), World Supercross comes to Cbus Super Stadium on the 21st, and December opens with the Ministry of Sound Summer Dance Festival and Christmas Carol Goes Wrong at HOTA.",
-  "topPicksTitle": "Top Things To Do This Week (28 Oct – 4 Nov)",
+  "updated": "26 December 2026",
+  "period": "New Year and January",
+  "intro": "New Year&apos;s Eve starts close to home, with the free Miami Twilight NYE at Thorn Park from 4 pm, then fireworks over the beach at Broadbeach and Surfers Paradise at 8 pm and midnight. January belongs to the Magic Millions: beachside polo on Sunday 10 January and the big raceday on Saturday 16 January. Latin music fills Miami Marketta on the 17th, The Cat Empire headline Big Brass Barbeque at HOTA on the 23rd, and Fridays on the Lawn brings free live music from the 15th.",
+  "topPicksTitle": "Top Things To Do This Week (27 Dec to 3 Jan)",
   "topPicks": [
     {
-      "date": "Saturday 31 October – Sunday 1 November · HOTA Parklands",
-      "name": "Gold Coast Greek Festival",
-      "desc": "Two days of Greek food, live music, traditional dancing and celebrity chef demos in HOTA Parklands &mdash; with a spectacular fireworks display over Evandale Lake on Saturday evening. George Calombaris, Vikki Moursellas and Anna Polyviou headline the cooking program. Children 13 and under need a child ticket.",
-      "href": "https://hota.com.au/events/gold-coast-greek-festival-2026"
+      "date": "Thursday 31 December · Thorn Park, Miami",
+      "name": "Miami Twilight NYE",
+      "desc": "The neighbourhood&apos;s own New Year party, about 1 km from the villa. DJs, food trucks and plenty for the kids from 4 pm to 8 pm. Free.",
+      "href": "https://www.whatsongoldcoast.au/All-events/Miami-Twilight-NYE-at-Thorn-Park"
     },
     {
-      "date": "Sunday 1 November · Coolangatta Beach",
-      "name": "Red Hot Summer Tour &mdash; Australian Crawl Reunion",
-      "desc": "Australian Crawl reunite on stage for the first time in 40 years &mdash; James Reyne, Simon Binks and David Reyne back together at Coolangatta Beach, with Men At Work, Birds of Tokyo, Eskimo Joe and more on the bill. An outdoor summer concert not to be missed.",
-      "href": "https://redhotsummertour.com.au"
+      "date": "Thursday 31 December · Broadbeach and Surfers Paradise",
+      "name": "New Year&apos;s Eve Fireworks",
+      "desc": "Two shows over the ocean, at 8 pm and midnight, at both Kurrawa Beach in Broadbeach and Surfers Paradise Beach. Free, and best reached by public transport.",
+      "href": "https://www.whatsongoldcoast.au/All-events/New-Years-Eve-in-Broadbeach"
     },
     {
-      "date": "Tuesday 3 November · Gold Coast Turf Club, Bundall",
-      "name": "Melbourne Cup Day",
-      "desc": "The race that stops the nation, celebrated trackside at Aquis Park with live local racing, the Cup broadcast on big screens, and a full day of hospitality and entertainment from 9 am to 5:30 pm.",
-      "href": "https://experiencegoldcoast.com/events/melbourne-cup-day-at-gold-coast-turf-club"
+      "date": "Daily from 10 am · HOTA Gallery",
+      "name": "Brickman Wonders of the World",
+      "desc": "More than 45 world landmarks built in LEGO bricks, from the Taj Mahal to the Great Barrier Reef. Allow about an hour.",
+      "href": "https://hota.com.au/events/brickman-wonders-of-the-world"
     },
     {
       "date": "Every Sunday · HOTA Parklands",
       "name": "HOTA Farmers &amp; Artisan Market",
-      "desc": "A beloved Sunday morning ritual &mdash; fresh produce, artisan food, boutique fashion and handcrafted goods from 6 am to 11:30 am in the HOTA precinct, with live music and community acts. Free entry.",
+      "desc": "Fresh produce, good coffee and handmade goods from 6 am to 11:30 am, on both Sunday 27 December and Sunday 3 January. Free entry.",
       "href": "https://experiencegoldcoast.com/events/hota-farmers-and-artisan-market"
     }
   ],
   "events": [
     {
-      "date": "31 October – 1 November · HOTA Parklands",
-      "name": "Gold Coast Greek Festival",
-      "desc": "An inaugural weekend festival bringing 10,000 visitors to HOTA Parklands for Greek food, traditional dance, cooking demos from celebrity chefs George Calombaris and Anna Polyviou, live music and a Saturday night fireworks finale over Evandale Lake. The Evzones Collection photography exhibition runs both days.",
-      "location": "HOTA Parklands, Surfers Paradise · 10 min drive",
-      "cost": "Ticketed",
-      "href": "https://hota.com.au/events/gold-coast-greek-festival-2026",
-      "img": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Sunday 1 November · Coolangatta Beach",
-      "name": "Red Hot Summer Tour",
-      "desc": "Australian Crawl reunite for the first time in 40 years at this massive outdoor concert on Coolangatta Beach &mdash; James Reyne, Simon Binks and David Reyne back together, with Men At Work, Birds of Tokyo, Eskimo Joe, Boom Crash Opera and Killing Heidi&apos;s Ella Hooper rounding out the bill.",
-      "location": "Coolangatta Beach · 25 min drive",
-      "cost": "Ticketed",
-      "href": "https://redhotsummertour.com.au",
-      "img": "https://images.unsplash.com/photo-1540039155733-5bb30b4f13ce?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Tuesday 3 November · Gold Coast Turf Club",
-      "name": "Melbourne Cup Day",
-      "desc": "The race that stops the nation, celebrated trackside at Aquis Park &mdash; live local racing, the Cup on big screens, premium hospitality and trackside entertainment from 9 am to 5:30 pm. Multiple venues across the Gold Coast also host Cup Day events ranging from rooftop cocktail parties to lawn picnics.",
-      "location": "Gold Coast Turf Club, Bundall · 15 min drive",
-      "cost": "Ticketed",
-      "href": "https://experiencegoldcoast.com/events/melbourne-cup-day-at-gold-coast-turf-club",
-      "img": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "6 – 15 November · Gold Coast citywide",
-      "name": "Pan Pacific Masters Games",
-      "desc": "Over 16,000 athletes from 30+ countries compete across 42 sports in this massive biennial Masters Games &mdash; anchored at the Gold Coast Convention Centre in Broadbeach with competition spread citywide. Spectating is free at many venues across the Gold Coast.",
-      "location": "Gold Coast Convention Centre, Broadbeach &amp; citywide · 15 min drive",
+      "date": "Thursday 31 December · Thorn Park, Miami",
+      "name": "Miami Twilight NYE",
+      "desc": "A free, easygoing New Year&apos;s Eve by the beach, 4 pm to 8 pm, with DJs, food trucks, face painting and a bubble zone. There are no fireworks in the park itself, but you can watch the Broadbeach and Surfers Paradise displays along the coastline.",
+      "location": "Thorn Park, Marine Parade, Miami · about 1 km away",
       "cost": "Free entry",
-      "href": "https://mastersgames.com.au/",
-      "img": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&h=360&fit=crop"
+      "href": "https://www.whatsongoldcoast.au/All-events/Miami-Twilight-NYE-at-Thorn-Park",
+      "img": "https://images.unsplash.com/photo-1668117778398-3ad69811d65d?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Thursday 31 December · 8 pm and midnight",
+      "name": "New Year&apos;s Eve Fireworks",
+      "desc": "See in 2027 with your feet in the sand. Fireworks light up both Kurrawa Beach in Broadbeach and Surfers Paradise Beach, twice in the one night. Parking is limited, so leave the car behind.",
+      "location": "Broadbeach and Surfers Paradise · 10 min drive",
+      "cost": "Free entry",
+      "href": "https://www.whatsongoldcoast.au/All-events/New-Years-Eve-in-Surfers-Paradise",
+      "img": "https://images.unsplash.com/photo-1566571688621-2dca2366154e?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Until 2 May · HOTA Gallery",
+      "name": "Brickman Wonders of the World",
+      "desc": "More than 45 landmarks in LEGO bricks, including the Empire State Building, the Taj Mahal and the Great Wall of China. Open daily from 10 am, with last entry at 3 pm. Allow about an hour.",
+      "location": "HOTA, Surfers Paradise · 10 min drive",
+      "cost": "From $17",
+      "href": "https://hota.com.au/events/brickman-wonders-of-the-world",
+      "img": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     },
     {
       "date": "Every Sunday · HOTA Parklands",
       "name": "HOTA Farmers &amp; Artisan Market",
-      "desc": "A beloved Sunday morning institution &mdash; fresh produce, artisan food and drink, boutique fashion, handcrafted goods, live music and community acts at HOTA Parklands from 6 am to 11:30 am. Free entry; on-site cafe and family facilities throughout.",
+      "desc": "A Sunday morning ritual: fresh produce, artisan food, handcrafted goods and live music from 6 am to 11:30 am, rain, hail or shine.",
       "location": "HOTA Parklands, Surfers Paradise · 10 min drive",
       "cost": "Free entry",
       "href": "https://experiencegoldcoast.com/events/hota-farmers-and-artisan-market",
       "img": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=360&fit=crop"
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     },
     {
-      "date": "Saturday 21 November · Cbus Super Stadium, Robina",
-      "name": "FIM World Supercross Australian GP",
-      "desc": "Round four of the 2026 FIM World Supercross Championship comes to Cbus Super Stadium &mdash; the world&apos;s best riders on an indoor dirt track built inside the stadium, with a night format and full support program. One of the Gold Coast&apos;s most spectacular sporting nights.",
-      "location": "Cbus Super Stadium, Robina · 20 min drive",
+      "date": "Sunday 10 January · The Spit, Main Beach",
+      "name": "Magic Millions Polo &amp; Showjumping",
+      "desc": "Polo, showjumping and serious summer style beside the Broadwater, with Nacho Figueras and Zara and Mike Tindall on the guest list. Gates open at 8 am, and free shuttles run from Broadbeach and Surfers Paradise.",
+      "location": "Doug Jennings Park, Main Beach",
       "cost": "Ticketed",
-      "href": "https://experiencegoldcoast.com/events/fim-world-supercross-australian-gp",
-      "img": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=360&fit=crop"
+      "href": "https://www.magicmillionspolo.com.au/event-information/",
+      "img": "https://images.unsplash.com/photo-1516756953057-acad3b3d8d2d?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     },
     {
-      "date": "Tuesday 24 November · People First Stadium, Carrara",
-      "name": "Australia v England &mdash; 2nd T20I",
-      "desc": "The second match of a five-game T20I series between Australia and England at People First Stadium in Carrara &mdash; 6:15 pm local start. Part of England&apos;s full summer tour of Australia comprising three ODIs and five T20 internationals.",
-      "location": "People First Stadium, Carrara · 20 min drive",
-      "cost": "Ticketed",
-      "href": "https://www.cricketaustralia.com.au",
-      "img": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Friday 4 December · HOTA Parklands",
-      "name": "Ministry of Sound Summer Dance Festival",
-      "desc": "HOTA&apos;s biggest ever dance event &mdash; three stages, a silent disco under the trees and a headlining orchestral set by the Ministry of Sound Orchestra with conductor Vanessa Perica and Groove Terminator. DJ lineup includes Roger Sanchez, Utah Saints, K-Klass, Seb Fontaine, Braxe + Falcon and DJ Paulette. 18+ event, gates from 4 pm.",
-      "location": "HOTA Parklands, Surfers Paradise · 10 min drive",
-      "cost": "Ticketed",
-      "href": "https://hota.com.au/whats-on/live/festivals-and-series/ministry-of-sound-summer-dance-festival",
-      "img": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "4 – 12 December · HOTA",
-      "name": "Christmas Carol Goes Wrong",
-      "desc": "Mischief&apos;s beloved festive comedy comes to HOTA for a strictly limited Gold Coast season before heading to the Sydney Opera House. A chaotically cheerful take on A Christmas Carol from the team behind The Play That Goes Wrong &mdash; guaranteed laughter for the whole family.",
+      "date": "Fridays from 15 January · HOTA",
+      "name": "Fridays on the Lawn",
+      "desc": "End the week with a different Gold Coast musician each Friday, 3:30 pm to 6:30 pm, with food and drinks from the Lawn Bar. Dogs welcome.",
       "location": "HOTA, Surfers Paradise · 10 min drive",
-      "cost": "Ticketed",
-      "href": "https://hota.com.au/events?category=theatre",
-      "img": "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=360&fit=crop"
+      "cost": "Free entry",
+      "href": "https://hota.com.au/events/fridays-on-the-lawn",
+      "img": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1668117778398-3ad69811d65d?w=600&h=360&fit=crop"
     },
     {
-      "date": "Sunday 20 December · HOTA Parklands",
-      "name": "HOTA Christmas Twilight Markets",
-      "desc": "A special festive edition of the HOTA community markets &mdash; artisan gift stalls, seasonal produce, food and drink vendors and live entertainment in the HOTA parklands as the Christmas season arrives. A lovely evening out ten minutes from the villa.",
-      "location": "HOTA Parklands, Surfers Paradise · 10 min drive",
-      "cost": "Free entry",
-      "href": "https://hota.com.au/whats-on",
-      "img": "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1477233534935-f5e6fe7c1159?w=600&h=360&fit=crop"
+      "date": "Saturday 16 January · Gold Coast Turf Club",
+      "name": "TAB Magic Millions Raceday",
+      "desc": "The Coast&apos;s biggest day at the races marks 40 years of the Magic Millions, with ten races, two of them worth $3 million each. Gates open at 9 am, with the first race around 12:30 pm.",
+      "location": "Gold Coast Turf Club, Bundall · 15 min drive",
+      "cost": "Ticketed",
+      "href": "https://gctc.com.au/event/tab-magic-millions-raceday-saturday-16-january-2027/",
+      "img": "https://images.unsplash.com/flagged/photo-1569319388901-605a6d2d1299?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Sunday 17 January · Miami Marketta",
+      "name": "HOLA Marketta Latin Festival",
+      "desc": "Our neighbourhood night market turns Latin for the day, 2 pm to 10 pm: the Kwasi Bruni Big Band, flamenco, salsa lessons and Latin American street food.",
+      "location": "Miami Marketta, Miami · 3 min drive",
+      "cost": "Ticketed",
+      "href": "https://www.miamimarketta.com/ticketed-events/holamarketta-festival-jan",
+      "img": "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Saturday 23 January · HOTA Outdoor Stage",
+      "name": "Big Brass Barbeque",
+      "desc": "The Cat Empire headline a big outdoor evening of brass, food trucks and barbecue, with Horns of Leroy, The Steele Syndicate and the Gold Coast City Brass Band. Gates open at 4 pm.",
+      "location": "HOTA, Surfers Paradise · 10 min drive",
+      "cost": "From $39",
+      "href": "https://hota.com.au/events/big-brass-bbq-2027",
+      "img": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Saturday 30 January, 7:30 pm · HOTA",
+      "name": "ABBA Thank You for the Music",
+      "desc": "Waterloo, Dancing Queen, Mamma Mia and the rest, in a two hour live concert that follows ABBA&apos;s songs and story.",
+      "location": "Theatre 1, HOTA, Surfers Paradise · 10 min drive",
+      "cost": "From $55",
+      "href": "https://hota.com.au/events/abba-thank-you-for-the-music",
+      "img": "https://images.unsplash.com/photo-1559424452-eeb3a13ffe2b?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     }
   ]
 }
