@@ -1,0 +1,19 @@
+{
+  "updated": "2026-12-27",
+  "note": "Copied by hand from the Airbnb calendar, whose feed carries taken nights only. The minimum goes by the check-in date. Dates not listed use the default.",
+  "default": 2,
+  "maximum": 15,
+  "dates": [
+    { "from": "2027-01-10", "to": "2027-01-14", "nights": 1 },
+    { "from": "2027-01-22", "to": "2027-01-26", "nights": 3 },
+    { "from": "2027-01-27", "to": "2027-01-28", "nights": 1 },
+    { "from": "2027-01-31", "to": "2027-02-04", "nights": 1 },
+    { "from": "2027-02-07", "to": "2027-02-09", "nights": 1 },
+    { "from": "2027-02-14", "to": "2027-02-18", "nights": 1 },
+    { "from": "2027-02-21", "to": "2027-02-25", "nights": 1 },
+    { "from": "2027-02-28", "to": "2027-02-28", "nights": 1 },
+    { "from": "2027-03-05", "to": "2027-03-05", "nights": 1 },
+    { "from": "2027-03-26", "to": "2027-03-28", "nights": 3 },
+    { "from": "2027-03-29", "to": "2027-03-29", "nights": 1 }
+  ]
+}

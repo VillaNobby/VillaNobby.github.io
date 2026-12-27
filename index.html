@@ -453,6 +453,20 @@
    align-items: center;
    gap: 5px;
  }
+ .stay-note {
+   font-size: 0.6rem;
+   color: var(--sage);
+   margin: 4px 0 18px;
+   letter-spacing: 0.04em;
+ }
+ .flatpickr-calendar .stay-note {
+   margin: 0;
+   padding: 9px 12px;
+   border-top: 1px solid var(--cream);
+   font-size: 0.72rem;
+   color: var(--ink);
+   text-align: center;
+ }
  .availability-note::before {
    content: '';
    display: inline-block;
@@ -566,6 +580,7 @@
 <div class="fg"><label for="checkout">Check Out</label><input type="text" id="checkout" name="Check Out" placeholder="Select date" required readonly></div>
 </div>
 <div class="availability-note">Strikethrough dates are unavailable &nbsp;·&nbsp; Diagonal-only dates are checkout only</div>
+<div class="stay-note" id="stayNote" aria-live="polite">Minimum stay depends on your check in date</div>
 <div class="frow">
 <div class="fg"><label for="guests">Number of Guests</label><select id="guests" name="Number of Guests"><option>1 guest</option><option>2 guests</option></select></div>
 <div class="fg"><label for="visitType">Purpose of Stay</label><select id="visitType" name="Visit Type"><option>Leisure / Holiday</option><option>Couples Retreat</option><option>Work & Relax</option><option>Special Occasion</option><option>Long Stay</option></select></div>
@@ -980,7 +995,18 @@ function buildCalendarData(blocked) {
   return { occupiedSet: occupiedSet, blockedDates: blockedDates, checkoutOnlyDates: checkoutOnlyDates, lastNight: lastNight };
 }
 
-function initAvailabilityCalendar(calData) {
+// Minimum and maximum nights, copied from the Airbnb calendar by hand in
+// minimum-nights.json (Airbnb's feed carries taken nights only). As on Airbnb,
+// the minimum of the CHECK-IN date decides, whatever later nights ask for.
+var STAY_DEFAULTS = { 'default': 2, maximum: 15, dates: [] };
+function minimumNights(rules, ymd) {
+  for (var i = 0; i < rules.dates.length; i++) {
+    if (ymd >= rules.dates[i].from && ymd <= rules.dates[i].to) return rules.dates[i].nights;
+  }
+  return rules['default'];
+}
+
+function initAvailabilityCalendar(calData, rules) {
   var occupiedSet = calData.occupiedSet;
   var tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -995,6 +1021,21 @@ function initAvailabilityCalendar(calData) {
   var checkoutOnlySet = {};
   for (var i = 0; i < calData.checkoutOnlyDates.length; i++) {
     checkoutOnlySet[toYMD(calData.checkoutOnlyDates[i])] = true;
+  }
+
+  // A free night whose minimum stay runs into a taken night (or past the last
+  // bookable one) can't start a stay, so it is checkout only as well.
+  for (var day = new Date(tomorrow.getFullYear(), tomorrow.getMonth(), tomorrow.getDate()); day <= lastNight; day.setDate(day.getDate() + 1)) {
+    var ymd = toYMD(day);
+    if (occupiedSet[ymd]) continue;
+    for (var n = minimumNights(rules, ymd) - 1; n > 0; n--) {
+      var night = new Date(day.getFullYear(), day.getMonth(), day.getDate() + n);
+      if (occupiedSet[toYMD(night)] || night > lastNight) {
+        checkoutOnlySet[ymd] = true;
+        allOccupied.push(new Date(day));
+        break;
+      }
+    }
   }
 
   function onDayCreate(dObj, dStr, fp, dayElem) {
@@ -1014,6 +1055,12 @@ function initAvailabilityCalendar(calData) {
     onDayCreate: onDayCreate
   });
 
+  // Same line at the foot of the checkout calendar, which covers the form
+  var calendarNote = document.createElement('div');
+  calendarNote.className = 'stay-note';
+  calendarNote.textContent = document.getElementById('stayNote').textContent;
+  checkoutPicker.calendarContainer.appendChild(calendarNote);
+
   var checkinPicker = flatpickr('#checkin', {
     dateFormat: 'Y-m-d',
     altInput: true,
@@ -1027,6 +1074,8 @@ function initAvailabilityCalendar(calData) {
       if (!selectedDates.length) return;
       var checkin = selectedDates[0];
       var nextDay = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate() + 1);
+      var minNights = minimumNights(rules, toYMD(checkin));
+      var minCheckout = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate() + minNights);
 
       // Checkout may land on any day up to AND INCLUDING the first occupied
       // night after check-in (that night is the guest's valid checkout-only
@@ -1037,13 +1086,21 @@ function initAvailabilityCalendar(calData) {
         if (occupiedSet[toYMD(probe)]) { maxCheckout = new Date(probe); break; }
         probe.setDate(probe.getDate() + 1);
       }
+      var longest = new Date(checkin.getFullYear(), checkin.getMonth(), checkin.getDate() + rules.maximum);
+      if (longest < maxCheckout) maxCheckout = longest;
 
-      // Inside [nextDay, maxCheckout] every night is free except maxCheckout
+      var note = 'Minimum stay from ' +
+        checkin.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' +
+        minNights + (minNights === 1 ? ' night' : ' nights');
+      document.getElementById('stayNote').textContent = note;
+      calendarNote.textContent = note;
+
+      // Inside [minCheckout, maxCheckout] every night is free except maxCheckout
       // itself, so no fully-blocked date is reachable — clear the disable list
       // and let min/max define the valid checkout window.
       checkoutPicker.clear();
       checkoutPicker.set('disable', []);
-      checkoutPicker.set('minDate', nextDay);
+      checkoutPicker.set('minDate', minCheckout);
       checkoutPicker.set('maxDate', maxCheckout);
       checkoutPicker.open();
     }
@@ -1055,14 +1112,13 @@ function initAvailabilityCalendar(calData) {
 }
 
 function loadAvailability() {
-  fetch('blocked-dates.json?v=' + Date.now())
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      initAvailabilityCalendar(buildCalendarData(data.blocked));
-    })
-    .catch(function() {
-      initAvailabilityCalendar(buildCalendarData([]));
-    });
+  var json = function(r) { return r.json(); };
+  Promise.all([
+    fetch('blocked-dates.json?v=' + Date.now()).then(json).then(function(d) { return d.blocked; }).catch(function() { return []; }),
+    fetch('minimum-nights.json?v=' + Date.now()).then(json).then(function(d) { return d.dates && d['default'] && d.maximum ? d : STAY_DEFAULTS; }).catch(function() { return STAY_DEFAULTS; })
+  ]).then(function(all) {
+    initAvailabilityCalendar(buildCalendarData(all[0]), all[1]);
+  });
 }
 
 /* ===== LOAD REVIEWS ===== */
