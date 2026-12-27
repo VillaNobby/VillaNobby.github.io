@@ -963,13 +963,29 @@ function buildCalendarData(blocked) {
     }
   }
 
-  return { occupiedSet: occupiedSet, blockedDates: blockedDates, checkoutOnlyDates: checkoutOnlyDates };
+  // Airbnb only opens dates one year ahead, and its feed stops there too, so
+  // nights past that point are unknown, not free. The last bookable night is
+  // the day before one year from today, or the last night of the feed's own
+  // end-of-window block if that comes sooner (feed not refreshed yet).
+  var now = new Date();
+  var lastNight = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate() - 1);
+  var windowEdge = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate() - 15);
+  for (var j = 0; j < blocked.length; j++) {
+    var end = new Date(blocked[j].end + 'T00:00:00');
+    if (end > windowEdge && end <= lastNight) {
+      lastNight = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 1);
+    }
+  }
+
+  return { occupiedSet: occupiedSet, blockedDates: blockedDates, checkoutOnlyDates: checkoutOnlyDates, lastNight: lastNight };
 }
 
 function initAvailabilityCalendar(calData) {
   var occupiedSet = calData.occupiedSet;
   var tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
+  var lastNight = calData.lastNight;
+  var lastCheckout = new Date(lastNight.getFullYear(), lastNight.getMonth(), lastNight.getDate() + 1);
 
   // A new guest can never CHECK IN on an occupied night, so the check-in
   // picker disables both fully-blocked and checkout-only dates. The
@@ -992,6 +1008,7 @@ function initAvailabilityCalendar(calData) {
     altInput: true,
     altFormat: 'D, M j',
     minDate: tomorrow,
+    maxDate: lastCheckout,
     disable: allOccupied,
     disableMobile: true,
     onDayCreate: onDayCreate
@@ -1002,6 +1019,7 @@ function initAvailabilityCalendar(calData) {
     altInput: true,
     altFormat: 'D, M j',
     minDate: tomorrow,
+    maxDate: lastNight,
     disable: allOccupied,
     disableMobile: true,
     onDayCreate: onDayCreate,
@@ -1013,7 +1031,7 @@ function initAvailabilityCalendar(calData) {
       // Checkout may land on any day up to AND INCLUDING the first occupied
       // night after check-in (that night is the guest's valid checkout-only
       // morning). Everything past it is unreachable, so cap maxDate there.
-      var maxCheckout = null;
+      var maxCheckout = lastCheckout;
       var probe = new Date(nextDay);
       for (var k = 0; k < 800; k++) {
         if (occupiedSet[toYMD(probe)]) { maxCheckout = new Date(probe); break; }
@@ -1043,7 +1061,7 @@ function loadAvailability() {
       initAvailabilityCalendar(buildCalendarData(data.blocked));
     })
     .catch(function() {
-      initAvailabilityCalendar({ occupiedSet: {}, blockedDates: [], checkoutOnlyDates: [] });
+      initAvailabilityCalendar(buildCalendarData([]));
     });
 }
 
