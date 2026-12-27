@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-26T00:00:00.000Z",
+  "updated": "2026-12-28T00:00:00.000Z",
   "rating": 5,
-  "totalReviews": 107,
+  "totalReviews": 108,
   "categories": {
     "cleanliness": 5,
     "accuracy": 5,
@@ -11,6 +11,13 @@
     "value": 5
   },
   "reviews": [
+    {
+      "id": "jacqueline-december-2026",
+      "name": "Jacqueline",
+      "date": "December 2026",
+      "rating": 5,
+      "text": "We loved this place. It was so thoughtful and tastefully designed. The location was great with wonderful amenity - just a stroll to the beach, tramline and supermarkets. The place was very clean, private and easy to access. Valetino was very proactive and responsive right from the time of booking and throughout the stay. The attention to detail and special touches made our stay so comfortable and enjoyable. Highly recommend this place and will be back again. Thank you Valentino!"
+    },
     {
       "id": "will-december-2026",
       "name": "Will",
