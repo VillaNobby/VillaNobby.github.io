@@ -1,9 +1,15 @@
 {
-  "updated": "26 December 2026",
+  "updated": "28 December 2026",
   "period": "New Year and January",
-  "intro": "New Year&apos;s Eve starts close to home, with the free Miami Twilight NYE at Thorn Park from 4 pm, then fireworks over the beach at Broadbeach and Surfers Paradise at 8 pm and midnight. January belongs to the Magic Millions: beachside polo on Sunday 10 January and the big raceday on Saturday 16 January. Latin music fills Miami Marketta on the 17th, The Cat Empire headline Big Brass Barbeque at HOTA on the 23rd, and Fridays on the Lawn brings free live music from the 15th.",
+  "intro": "New Year&apos;s Eve is on our doorstep, with 500 drones lighting up the sky over North Burleigh Beach at 8:30 pm. The free Miami Twilight NYE starts the party at Thorn Park from 4 pm, and there are fireworks over the beach at Broadbeach and Surfers Paradise at 8 pm and midnight. January belongs to the Magic Millions: beachside polo on Sunday 10 January and the big raceday on Saturday 16 January. Latin music fills Miami Marketta on the 17th, The Cat Empire headline Big Brass Barbeque at HOTA on the 23rd, and Fridays on the Lawn brings free live music from the 15th.",
   "topPicksTitle": "Top Things To Do This Week (27 Dec to 3 Jan)",
   "topPicks": [
+    {
+      "date": "Thursday 31 December · North Burleigh Beach",
+      "name": "New Year&apos;s Eve Drone Show",
+      "desc": "500 drones light up the sky from 8:30 pm to 8:45 pm, billed as the Gold Coast&apos;s first New Year&apos;s Eve drone show. Free on the beach for all ages, 650m from the villa.",
+      "href": "https://www.eventbrite.com.au/e/gold-coasts-first-ever-nye-drone-show-free-all-ages-event-tickets-2003648695184"
+    },
     {
       "date": "Thursday 31 December · Thorn Park, Miami",
       "name": "Miami Twilight NYE",
@@ -21,15 +27,19 @@
       "name": "Brickman Wonders of the World",
       "desc": "More than 45 world landmarks built in LEGO bricks, from the Taj Mahal to the Great Barrier Reef. Allow about an hour.",
       "href": "https://hota.com.au/events/brickman-wonders-of-the-world"
-    },
-    {
-      "date": "Every Sunday · HOTA Parklands",
-      "name": "HOTA Farmers &amp; Artisan Market",
-      "desc": "Fresh produce, good coffee and handmade goods from 6 am to 11:30 am, on both Sunday 27 December and Sunday 3 January. Free entry.",
-      "href": "https://experiencegoldcoast.com/events/hota-farmers-and-artisan-market"
     }
   ],
   "events": [
+    {
+      "date": "Thursday 31 December · 8:30 pm to 8:45 pm",
+      "name": "New Year&apos;s Eve Drone Show",
+      "desc": "500 drones light up the sky over North Burleigh Beach, billed as the Gold Coast&apos;s first New Year&apos;s Eve drone show. Watching from the beach is free for all ages, with kids&apos; entertainment and live music beforehand.",
+      "location": "North Burleigh Surf Club, 293 The Esplanade, Miami · 650m walk",
+      "cost": "Free entry",
+      "href": "https://www.eventbrite.com.au/e/gold-coasts-first-ever-nye-drone-show-free-all-ages-event-tickets-2003648695184",
+      "img": "https://images.unsplash.com/photo-1685622729685-bc6fc9e5f8e8?w=600&h=360&fit=crop&crop=focalpoint&fp-x=0.43&fp-y=0.3&fp-z=1.3",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
     {
       "date": "Thursday 31 December · Thorn Park, Miami",
       "name": "Miami Twilight NYE",
