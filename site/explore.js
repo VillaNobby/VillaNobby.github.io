@@ -294,7 +294,7 @@
   }
   ['mouseover', 'mouseout'].forEach(function (t) { $('#lists').addEventListener(t, function (e) { var li = e.target.closest('li'), k = li && find(li), el = k && k[1].getElement(); if (el) { el.classList.toggle('hot', t === 'mouseover'); el.style.zIndex = t === 'mouseover' ? 9000 : ''; } }); });
   dining.classList.add('js'); map(); choose(cat);
-  if (m && window.ResizeObserver) new ResizeObserver(function () { if ($('#guideMap').offsetWidth && m.getSize().x !== $('#guideMap').offsetWidth) { m.invalidateSize(); pins(); } }).observe($('#guideMap'));
+  if (m && window.ResizeObserver) new ResizeObserver(function () { var w = $('#guideMap').offsetWidth, was = m.getSize().x; if (w && was !== w) { m.invalidateSize({ pan: false }); Math.abs(w - was) < 24 ? names() : pins(); /* a scrollbar coming or going must not close an open pin */ } }).observe($('#guideMap'));
   if (location.hash === '#map' && !wide.matches) flip(true);
   came();
 })();

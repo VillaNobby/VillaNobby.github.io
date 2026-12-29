@@ -260,7 +260,7 @@ a.rates{display:flex;align-items:center;text-decoration:none}.row [aria-current]
 }
 @media(min-width:761px) and (max-width:1059px){.love{grid-template-columns:1fr}.markets .lines{grid-template-columns:1fr 1fr}#guideMap{height:62svh}}
 @media(min-width:1060px){
-  .tune .flip{display:none}.split{display:grid;grid-template-columns:minmax(0,1fr) 37%;gap:32px;align-items:start}#lists .tiles{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}#lists .see img,#lists .tile .none{aspect-ratio:5/4}
+  .tune .flip{display:none}.split{display:grid;grid-template-columns:minmax(0,1fr) 37%;gap:32px;align-items:start}#lists .tiles{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}#lists .tile .see img,#lists .tile .none{aspect-ratio:5/4}
   .dining.js #map{display:block;position:sticky;top:calc(var(--top) + 60px)}#guideMap{height:min(calc(100vh - var(--top) - 170px),700px)}.nomap .split{display:block}.dining.nomap #map{display:none!important}
 }
 @media(max-width:345px){.tile .btn{letter-spacing:.03em}.bar{gap:4px}.tune{gap:10px}.tick{gap:5px}.tick:before{width:15px;height:15px}.tune .flip{padding:0 9px;letter-spacing:.04em}.cats button{padding:0 10px}}
