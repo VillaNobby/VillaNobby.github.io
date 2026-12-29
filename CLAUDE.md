@@ -16,13 +16,19 @@ Villa Nobby is a luxury Japandi-inspired guest suite in Miami, Gold Coast, Queen
 
 | File | Purpose |
 |---|---|
-| `index.html` | Main website — hero, amenities, location, booking, reviews |
-| `explore.html` | Gold Coast guide — Local Love monthly feature (`#local-love`), interactive Leaflet map (`#map`, 53 pins, gold ring = host pick), Dining Guide (generated from Villa_Nobby_Local_Guide.xlsx, host-pick notes), What's On (updated weekly), booking-bridge CTAs |
-| `Villa_Nobby_Local_Guide.xlsx` | **Source of truth for the Dining Guide** on explore.html (78 venues: name, Instagram, type, distance, walk/drive, section, host pick, special occasion; a venue marked special occasion shows in its section tab AND in the Special Occasion tab, `#panel-special`). ⚠️ Edit only THIS repo's copy — the one in `03 VillaNobby_Website` is a stale snapshot; owner edits made there must be MERGED here, never copied over wholesale. When it changes, regenerate the dining panels and map pins from it |
+| `index.html` | Homepage: opening photos, suite, booking form, location, eat and drink, reviews, Instagram videos, house essentials, guest list |
+| `explore.html` | Gold Coast guide: Local Love (`#local-love`), picture tiles with filters and a map (`#dining`, one `<li class="tile">` per place, between the `guide:start` and `guide:end` comments), What's On from events.json, markets |
+| `privacy.html` | Privacy page. Keep it true: change it whenever what the site collects or which services it uses changes |
+| `site/hotel.css`, `site/hotel.js`, `site/explore.js` | Styles and behaviour of all pages. `site/leaflet/` is Leaflet 1.9.4, `site/map.json` the drawn map |
+| `site/track.js` | Counts taps and sections reached for Google Analytics. Counts only: never send anything a guest types. See *Analytics* |
+| `rates.json` | Nightly rates and discounts behind the estimated totals. Copied from Airbnb by hand, the calendar feed has no prices |
+| `minimum-nights.json` | Minimum stays, copied from Airbnb by hand |
+| `scripts/venue-pictures.json`, `scripts/venue_pictures.py` | Each venue's picture. Free pictures from Unsplash stand in, marked illustrative, until the venue agrees to its own photo. Never put a venue's photo in this public repo before it has agreed |
+| `Villa_Nobby_Local_Guide.xlsx` | The venue list (name, Instagram, type, distance, section, host pick, special occasion). Change it together with the tiles in explore.html |
 | `events.json` | **Source of truth for the What's On section** on explore.html (period, intro, 4 top picks, 9-11 event cards with verified images). The page renders it client-side; static HTML in explore.html is only a fallback. The weekly routine edits ONLY this file |
 | `blocked-dates.json` | Airbnb blocked date ranges — powers the availability calendar on the site |
 | `reviews.json` | Airbnb guest reviews — powers the reviews carousel |
-| `analytics-dashboard.js` | Generates `analytics-dashboard.html` from Google Analytics API |
+| `analytics-dashboard.js` | Writes the website report, `analytics-dashboard.html`, from Google Analytics. `--example out.html` uses made up figures |
 | `analytics-report.js` | CLI analytics report |
 | `villa-nobby-analytics-a4de0661bd06.json` | Google service account key (GA4 Property ID: `528294646`) |
 | `.github/scripts/sync-availability.js` | GitHub Action script — syncs Airbnb iCal to blocked-dates.json |
@@ -48,7 +54,7 @@ Villa Nobby is a luxury Japandi-inspired guest suite in Miami, Gold Coast, Queen
 
 ### How the website renders dates (night-occupancy model)
 
-The calendar in `index.html` derives **three** states per day from the set of
+The calendar (`site/hotel.js`) derives **three** states per day from the set of
 occupied nights (the union of every `[start, end)` interval) — matching Airbnb:
 
 | State | Rule | Display |
@@ -105,8 +111,8 @@ cache-busted (`?v=<timestamp>`) so updated data shows on the next page load.
 
 ### 4. Weekly Analytics Report (Monday 6:08 AM)
 - Runs `node analytics-dashboard.js`
-- Generates `analytics-dashboard.html` with last-28-day GA4 data
-- Reports sessions, devices, traffic sources, top pages
+- Writes `analytics-dashboard.html`: the last 28 days against the 28 before
+- Shows visits, the path to a booking, taps, months looked at, sections reached, top places, videos and photos, sources, cities, devices, pages
 
 ### 5. Weekly MailerLite Form Sync (Sunday 9:05 AM)
 - Checks MailerLite embed code is current in index.html
@@ -121,7 +127,7 @@ explicitly instructed to leave it alone. To rotate it for a new month:
    should be a ♥ Host Pick from `Villa_Nobby_Local_Guide.xlsx`). Proposed shortlist: Aug Paddock
    Bakery, Sep Bar Monte, Oct Roji Cat, Nov Gelato Gemelli, Dec Shoto, Jan Choubidou.
 2. Owner drops 3 photos into `social/` and supplies Instagram post/reel links.
-3. Update in `#local-love`: month label, venue name, chips (category · distance · ♥ Host Pick),
+3. The new design shows one photo and the text beside it. Update in `#local-love`: month label, venue name, chips (category · distance · ♥ Host Pick),
    blurb, Follow button handle, the three `.ll-photo` tiles (img src, alt, click-through hrefs)
    and the photo/reel credit line.
 4. Verify in preview, push. Optimise photos first (PNG → JPEG ~85 quality; webp fine as-is).
@@ -131,6 +137,14 @@ embed.js) rendered as empty ~50px stubs for the chosen reels even with Instagram
 code, in a real browser — reels with licensed audio and accounts with embedding disabled do
 this. Always probe first (render a test page and measure iframe height); if embeds fail, use
 owner-supplied photo tiles with click-through links + credit line — that's the current pattern.
+
+---
+
+## Analytics
+
+`site/track.js` sends one event per tap, with `content_type` (part of the page) and `content_id` (which place, video or button); Google Analytics shows both as built in dimensions.
+Events: check_dates, dates_chosen, booking_started, generate_lead, book_click, airbnb_click, instagram_click, reel_open, caption_more, award_click, directions_click, reserve_click, details_click, venue_instagram, venue_open, event_open, explore_filter, map_open, map_pin, email_click, photo_open, review_open, guest_list_joined, section_view.
+Opening any page once with `?owner=1` stops counting that phone or computer (`?owner=0` counts it again). Nothing is counted away from villanobby.com. Advertising features are off.
 
 ---
 
