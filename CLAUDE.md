@@ -23,7 +23,7 @@ Villa Nobby is a luxury Japandi-inspired guest suite in Miami, Gold Coast, Queen
 | `site/track.js` | Counts taps and sections reached for Google Analytics. Counts only: never send anything a guest types. See *Analytics* |
 | `rates.json` | Nightly rates and discounts behind the estimated totals. Copied from Airbnb by hand, the calendar feed has no prices |
 | `minimum-nights.json` | Minimum stays, copied from Airbnb by hand |
-| `scripts/venue-pictures.json`, `scripts/venue_pictures.py` | Each venue's picture. Free pictures from Unsplash stand in, marked illustrative, until the venue agrees to its own photo. Never put a venue's photo in this public repo before it has agreed |
+| `scripts/venue-pictures.json`, `scripts/venue_pictures.py`, `social/venues/` | Each Host Pick's photo, taken from the venue's own Instagram, with the post it came from, the credit and who said it may be used. Only add a photo the venue lets Villa Nobby use |
 | `Villa_Nobby_Local_Guide.xlsx` | The venue list (name, Instagram, type, distance, section, host pick, special occasion). Change it together with the tiles in explore.html |
 | `events.json` | **Source of truth for the What's On section** on explore.html (period, intro, 4 top picks, 9-11 event cards with verified images). The page renders it client-side; static HTML in explore.html is only a fallback. The weekly routine edits ONLY this file |
 | `blocked-dates.json` | Airbnb blocked date ranges — powers the availability calendar on the site |

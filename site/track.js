@@ -9,7 +9,7 @@
     gtag('event', name, d);
   };
   var $ = function (s, r) { return (r || document).querySelector(s); }, text = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').replace(/\u2019/g, "'").trim() : ''; };
-  var PARTS = { home: 'opening photos', welcome: 'welcome', gallery: 'suite photos', amenities: 'in the suite', booking: 'booking form', location: 'location', eat: 'eat and drink', reviews: 'reviews', instagram: 'instagram videos', rules: 'house essentials', 'explore-top': 'explore top', dining: 'dining guide', 'local-love': 'local love', 'whats-on': "what's on", markets: 'markets', privacy: 'privacy' };
+  var PARTS = { home: 'opening photos', welcome: 'welcome', gallery: 'suite photos', amenities: 'in the suite', booking: 'booking form', location: 'location', eat: 'eat and drink', reviews: 'reviews', instagram: 'life at villa nobby', rules: 'house essentials', 'explore-top': 'explore top', dining: 'dining guide', 'local-love': 'local love', 'whats-on': "what's on", markets: 'markets', privacy: 'privacy' };
   var part = function (e) {
     if (e.closest('.top')) return 'header'; if (e.closest('.menu')) return 'menu'; if (e.closest('.strip')) return 'top strip'; if (e.closest('.check')) return 'dates bar';
     if (e.closest('#card')) return 'place card'; if (e.closest('.leaflet-popup')) return 'map pin'; if (e.closest('.foot')) return 'footer'; if (e.closest('#stay')) return 'calendar';
@@ -48,7 +48,7 @@
   });
 
   /* "more" on a video keeps its tap to itself, so listen on the way in */
-  var posts = $('#posts'); if (posts) posts.addEventListener('click', function (e) { var t = e.target.closest('.more'); if (t && t.getAttribute('aria-expanded') !== 'true') send('caption_more', 'instagram videos', text($('strong', t.closest('li')))); }, true);
+  var posts = $('#posts'); if (posts) posts.addEventListener('click', function (e) { var t = e.target.closest('.more'); if (t && t.getAttribute('aria-expanded') !== 'true') send('caption_more', 'life at villa nobby', text($('strong', t.closest('li')))); }, true);
 
   /* Dates picked: how many nights, which month, how far ahead. Not who */
   function chosen() {

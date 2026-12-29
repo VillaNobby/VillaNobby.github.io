@@ -23,13 +23,14 @@
 
   /* Opening photos change slowly, and can be paused; the location photo widens as you reach it */
   var slides = $$('.hero picture'), now = 0, count = $('#count'), run = !still;
-  var turn = function () { slides[now].classList.remove('on'); now = (now + 1) % slides.length; slides[now].classList.add('on'); $('span', count).textContent = (now + 1) + ' / ' + slides.length; };
-  /* The second and third photo wait until the first is on screen, so the page opens fast on a phone */
-  var rest = function () { $$('.hero [data-srcset]').forEach(function (e) { e.srcset = e.dataset.srcset; delete e.dataset.srcset; }); $$('.hero [data-src]').forEach(function (e) { e.src = e.dataset.src; delete e.dataset.src; }); };
+  var turn = function () { slides[now].classList.remove('on'); now = (now + 1) % slides.length; slides[now].classList.add('on'); $('span', count).textContent = (now + 1) + ' / ' + slides.length; rest(); };
+  /* Only the first photo loads with the page. Each of the others is fetched one turn ahead, so the page opens fast on a phone */
+  var rest = function () { var s = slides[(now + 1) % slides.length], e = $('[data-srcset]', s), g = $('[data-src]', s); if (e) { e.srcset = e.dataset.srcset; delete e.dataset.srcset; } if (g) { g.src = g.dataset.src; delete g.dataset.src; } };
   document.readyState === 'complete' ? rest() : addEventListener('load', rest);
-  setInterval(function () { if (run && !document.hidden && $('img', slides[(now + 1) % slides.length]).naturalWidth) turn(); }, 6500);
+  var ready = function () { return $('img', slides[(now + 1) % slides.length]).naturalWidth; };
+  setInterval(function () { if (run && !document.hidden && ready()) turn(); }, 6500);
   var mark = function () { count.classList.toggle('off', !run); count.setAttribute('aria-label', run ? 'Pause the changing photos' : 'Play the changing photos'); }; mark();
-  count.addEventListener('click', function () { run = !run; mark(); if (run) { rest(); turn(); } });
+  count.addEventListener('click', function () { run = !run; mark(); if (run && ready()) turn(); });
   var grow = $('#grow'), size = function () { grow.style.setProperty('--k', still ? 1 : Math.max(0, Math.min(1, 1.15 - grow.getBoundingClientRect().top / innerHeight * 1.3)).toFixed(3)); };
   addEventListener('scroll', size, { passive: true }); addEventListener('resize', size); size();
 

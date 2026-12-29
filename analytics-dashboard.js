@@ -16,7 +16,7 @@ const BEFORE = { startDate: '56daysAgo', endDate: '29daysAgo', name: 'before' };
 
 /* What each recorded tap is called in the report */
 const TAPS = {
-  check_dates: 'Check dates', book_click: 'Book your stay', airbnb_click: 'Airbnb', reel_open: 'Instagram videos', instagram_click: 'Instagram page',
+  check_dates: 'Check dates', book_click: 'Book your stay', airbnb_click: 'Airbnb', reel_open: 'Life at Villa Nobby videos', instagram_click: 'Instagram page',
   caption_more: 'More, on a video', photo_open: 'Suite photos', review_open: 'Guest reviews', award_click: 'Host Awards', directions_click: 'Directions',
   reserve_click: 'Reserve a table', details_click: 'Event details', venue_instagram: 'A venue on Instagram', venue_open: 'A place in the guide', event_open: 'An event',
   explore_filter: 'Guide filters', map_open: 'Map opened', map_pin: 'Map pins', email_click: 'Email', guest_list_joined: 'Guest list sign ups',
@@ -24,7 +24,7 @@ const TAPS = {
 const STEPS = [['Visited', null], ['Tapped Check dates', 'check_dates'], ['Chose dates', 'dates_chosen'], ['Started the form', 'booking_started'], ['Sent a request', 'generate_lead']];
 const ITEMS = [
   ['Places guests opened', ['venue_open', 'map_pin'], 'Taps on a place in the guide or on the map'], ['Directions', ['directions_click'], 'Where guests asked for the way'], ['Tables', ['reserve_click'], 'Taps on Reserve a table'],
-  ['Instagram videos', ['reel_open', 'caption_more'], 'Opened, or More tapped'], ['Suite photos', ['photo_open'], 'Photos opened large'], ['Events', ['event_open', 'details_click'], 'Opened, or details read'],
+  ['Life at Villa Nobby', ['reel_open', 'caption_more'], 'Opened, or More tapped'], ['Suite photos', ['photo_open'], 'Photos opened large'], ['Events', ['event_open', 'details_click'], 'Opened, or details read'],
 ];
 
 async function runReport() {

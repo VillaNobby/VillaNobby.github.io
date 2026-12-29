@@ -67,7 +67,8 @@ small,label{display:block;}
 .laurel span{display:grid;gap:3px}.laurel b,.laurel em{font:500 10.5px/1.3 var(--ui);letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}.laurel strong{color:inherit;font:400 15.5px/1.2 var(--ui);letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}.laurel em{font-size:10px;letter-spacing:.08em;margin-right:-.08em}.laurel i{display:none;font-style:normal}.laurel:hover em{text-decoration:underline;text-underline-offset:.35em}.laurel:focus-visible{outline:2px solid #fff;outline-offset:6px}
 @keyframes credit{from{opacity:0}to{opacity:1}}
 @media(max-width:760px) and (orientation:portrait){.hero{height:clamp(122vw,100svh - var(--strip) - var(--top) - 150px,136vw)}}
-@media(max-width:760px){.count{top:0;bottom:auto}.hero .chairs{object-position:50% 100%}}
+@media(max-width:760px){.count{top:0;bottom:auto}}
+@media(max-width:760px),(max-width:1059px) and (orientation:portrait){.hero .chairs{object-position:50% 100%}.hero .low{object-position:50% 78%}.hero .beach{object-position:22% 50%}.hero .sink{object-position:50% 30%}}
 .rate{display:inline-block;margin:14px 0 0 18px;padding:10px 0;color:var(--ink);font-size:var(--small);text-decoration:none}.rate b{color:var(--forest);font-size:var(--name);font-weight:500}.rate:hover span{text-decoration:underline;text-underline-offset:.3em}
 
 /* Bands */
@@ -277,4 +278,4 @@ p,dd{text-wrap:pretty}
 @media(min-width:761px){.plain>*{margin-left:auto;margin-right:auto}}
 /* A venue whose photo we may not use yet shows a drawing, see scripts/venue_photos.py */
 #places .none{aspect-ratio:1;display:grid;place-items:center;background:var(--blush)}#places .none .ico{width:42%;height:42%;stroke-width:1}
-.ill{margin-top:14px}
+.end .m a,.card .cr a{color:inherit;text-underline-offset:.3em}
