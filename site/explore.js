@@ -63,17 +63,43 @@
   }
   addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy);
 
-  /* The card: a bigger picture, our note and every link, for a place or an event */
-  var card = $('#card'), from;
-  function open(li) {
-    var box = $('#cardIn'), pic = $('.see img, .see .ico', li), mark = $('.hp', li), add = function (n, c) { if (n) { n = n.cloneNode(true); if (c) n.className = c; box.appendChild(n); } return n; };
-    box.textContent = ''; var f = document.createElement('div'); f.className = 'pic' + ($('img', li) ? '' : ' none'); pic = f.appendChild(pic.cloneNode(true)); if (pic.sizes) pic.sizes = '(max-width:760px) 100vw, 560px'; box.appendChild(f);
-    add(mark); add($('h3', li)).id = 'cardName'; if (!li.classList.contains('ev')) add($('.m', li)); else { var c = $('.m', li).textContent.split(', ').pop(); }
+  /* The small page a place or an event opens: its pictures to swipe, what it is, what to try and every link.
+     The words and pictures are in site/places.json, by name. Without that file the entry's own picture, note and links still show */
+  var card = $('#card'), from, info;
+  var title = function (li) { return $('h3', li).textContent; }, plain = function (s) { return s.replace(/\u2019/g, "'"); };
+  function facts() {
+    return info || (info = fetch('site/places.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { info = null; return {}; }));
+  }
+  if (!(navigator.connection && navigator.connection.saveData)) addEventListener('load', function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(facts); });
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  function link(txt, href, label) { var a = el('a', '', txt); a.href = href; a.target = '_blank'; a.rel = 'noopener'; if (label) a.setAttribute('aria-label', label); return a; }
+  function shots(box, pics) {
+    var row = el('ul'), ctl = el('div', 'ctl');
+    pics.forEach(function (p, i) { var l = el('li'), im = el('img'); im.alt = p[1]; if (i > 1) im.loading = 'lazy'; im.decoding = 'async'; im.src = p[0]; l.appendChild(im); if (p[2]) l.appendChild(el('p', 'm', p[2])); row.appendChild(l); });
+    ctl.innerHTML = '<button type="button" class="ar" data-by="-1" aria-label="Previous picture"></button><output></output><button type="button" class="ar r" data-by="1" aria-label="Next picture"></button>';
+    box.textContent = ''; box.className = 'pic shots'; box.appendChild(row); box.appendChild(ctl); rail(row, ctl);
+  }
+  function open(li, by) {
+    var box = $('#cardIn'), pic = $('.see img, .see .ico', li), say = el('div', 'tell'), name = title(li), ev = li.classList.contains('ev'), add = function (n, c) { if (n) { n = n.cloneNode(true); if (c) n.className = c; say.appendChild(n); } return n; };
+    var f = el('div', 'pic' + ($('.see img', li) ? '' : ' none')); pic = f.appendChild(pic.cloneNode(true)); if (pic.dataset && pic.dataset.big) pic.src = pic.dataset.big; pic.removeAttribute('loading');
+    box.textContent = ''; box.appendChild(f); box.appendChild(say); card.classList.toggle('bare', !$('.see img', li));
+    add($('.hp', li)); add($('h3', li)).id = 'cardName'; if (!ev) $$('.m:not(.cr,.note)', li).forEach(function (n) { add(n); }); else { var c = $('.m', li).textContent.split(', ').pop(); }
     $$('.note', li).forEach(function (n) { add(n, n.classList.contains('m') ? 'm' : ''); });
-    if (c) { var p = document.createElement('p'); p.className = 'm'; p.textContent = c; box.appendChild(p); }
+    if (c) say.appendChild(el('p', 'm', c));
     var to = add($('.to', li)); $$('a', to).forEach(function (a, i) { a.className = i ? '' : 'btn'; });
-    if (li.hasAttribute('data-at') && m) { var b = document.createElement('button'); b.type = 'button'; b.className = 'text'; b.textContent = 'Show on the map'; b.onclick = function () { from = null; card.close(); locate(leave(li)); }; to.appendChild(b); }
-    add($('.cr', li)); from = $('.see', li); card.showModal(); box.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
+    if (li.hasAttribute('data-at') && m) { var b = el('button', 'text', 'Show on the map'); b.type = 'button'; b.onclick = function () { from = null; card.close(); locate(leave(li)); }; to.appendChild(b); }
+    var cr = add($('.cr', li)); from = by || $('.see', li); card.showModal(); box.scrollTop = say.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
+    facts().then(function (d) {
+      var e = d[ev ? 'events' : 'places'], x = e && e[plain(name)]; if (!x || !card.open || !say.isConnected) return;
+      var put = function (n) { say.insertBefore(n, to); };
+      if (x.soon && new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Brisbane' }) <= x.until) say.insertBefore(el('p', 'soon', x.soon), $('.m', say).nextSibling);
+      put(el('p', '', x.about));
+      var dl = el('dl'); [['Try', x.try], ['Good to know', x.know], ['Where', x.at]].forEach(function (k) { if (k[1]) { dl.appendChild(el('dt', '', k[0])); dl.appendChild(el('dd', '', k[1])); } }); if (dl.firstChild) put(dl);
+      if (x.site) to.insertBefore(link('Website', x.site, name + ', website'), $$('a', to).filter(function (a) { return /instagram/.test(a.href); })[0] || $('button', to));
+      if (x.by) { if (cr) cr.remove(); cr = el('p', 'cr m', x.pics.length > 1 ? 'Photos: ' : 'Photo: '); x.by.forEach(function (w, i) { if (i) cr.appendChild(document.createTextNode(', ')); cr.appendChild(link(w[0], w[1])); }); say.appendChild(cr); }
+      say.appendChild(el('p', 'm', 'Checked ' + d.checked + '. ' + (ev ? 'Plans change, so look at Details before you go.' : 'Details change, so look again before you go.')));
+      if (x.pics && x.pics.length) { card.classList.remove('bare'); shots(f, x.pics); }
+    });
   }
   document.addEventListener('click', function (e) {
     var li = e.target.closest && e.target.closest('.tile, .line'); if (!li || e.target.closest('a')) return;
@@ -122,7 +148,6 @@
   var sub = $('#sub'), subIn = $('#subIn'), subCards = $$('#subCards > li'), pushed = false, last;
   var WHERE = [['miami', /Miami/], ['nobby-beach', /Nobby|Mermaid/], ['burleigh-heads', /Burleigh/], ['broadbeach-surfers', /Broadbeach|Surfers Paradise|HOTA/], ['currumbin', /Currumbin/]];
   var CATS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['drinks', 'Drinks'], ['dessert', 'Dessert'], ['special', 'Special occasion']];
-  var title = function (li) { return $('h3', li).textContent; };
   /* Every place there once, nearest first. A place under two headings keeps both */
   function there(id, eat) {
     var by = {}, list = [];
@@ -215,8 +240,9 @@
       var at = li.getAttribute('data-at'); if (!at) return; at = at.split(',').map(Number); if (li.getAttribute('data-km') < 5 || /see/.test(li.getAttribute('data-in'))) pts.push(at); /* a meal further away keeps its pin, but the map opens close to the villa */
       var gold = !!$('.see .hp', li), name = $('h3', li).textContent, love = name === 'Belloni Gelato';
       var k = L.marker(at, { title: name, alt: name + (gold ? ', ' + $('.hp', li).textContent : ''), zIndexOffset: love ? 3000 : gold ? 2000 : 0, icon: L.divIcon({ className: gold ? 'gold' : 'dot', html: '<i></i>', iconSize: [28, 28], iconAnchor: [14, 14] }) }); k.on('add', function () { var e = k.getElement(), s = document.createElement('span'); s.className = 'nm'; s.textContent = name; e.appendChild(s); });
-      var pop = document.createElement('div'), im = $('.see img', li); if (im) { var c = im.cloneNode(); c.className = 'pp'; c.removeAttribute('loading'); pop.appendChild(c); }
+      var pop = document.createElement('div'), im = $('.see img', li); if (im) { var c = im.cloneNode(); c.className = 'pp'; c.removeAttribute('loading'); if (c.dataset.big) c.src = c.dataset.big; pop.appendChild(c); }
       [$('h3', li), $('.m', li), $('.to', li)].forEach(function (n) { n = n.cloneNode(true); $$('.ig', n).forEach(function (a) { a.remove(); }); pop.appendChild(n); });
+      var rd = el('button', 'text into', 'Read more'); rd.type = 'button'; rd.setAttribute('aria-label', 'Read more about ' + name); rd.onclick = function () { open(li, rd); }; pop.lastChild.appendChild(rd);
       k.bindPopup(pop, { minWidth: 200, maxWidth: 200 }); layer.addLayer(k); marks.push([li, k]);
     });
     if (on(walk)) pts.push([-28.0813, 153.4347], [-28.0668, 153.4509]);

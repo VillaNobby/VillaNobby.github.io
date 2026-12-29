@@ -154,6 +154,15 @@ Explore: every `<li>` in the dining guide and markets whose `data-sub` is that n
 - Photos must really show that suburb, 3:4, owner's own or a free licence, with credit. Never use Experience Gold Coast's pictures.
 - `explore.html#suburb-burleigh-heads` opens a suburb directly.
 
+### The small page for each place
+
+Tapping a place anywhere on Explore (guide, lists, suburb page, markets, events, "Read more" on a map pin) opens `<dialog id="card">`. Its extra pictures and words come from `site/places.json`,
+keyed by the entry's exact `<h3>` name; without a match the entry's own picture, note and links still show. Extra pictures are in `social/places/` (`-s.webp` is the small list one).
+- **A new place or a renamed one needs an entry in `site/places.json`** with the same name. Read the facts at the venue's own site first, in our own words. Note the sources in `scripts/places-sources.json` and move `checked` on when the lot has been checked again.
+- A short lived notice (summer closure, holiday hours) uses `soon` and `until` (YYYY-MM-DD) and drops off by itself.
+- Pictures: the venue's own, only with the owner's approval, or a free licence with credit. Never Experience Gold Coast's.
+- Removed 30 December 2026: The Village Markets, closed for good.
+
 ---
 
 ## Analytics

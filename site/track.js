@@ -48,6 +48,7 @@
     if (t.id === 'walk' || t.id === 'only') { if (t.getAttribute('aria-pressed') === 'true') send('explore_filter', p, text(t)); return; }
     if (t.id === 'more') return send('explore_filter', p, 'Show all');
     if (t.classList.contains('flip')) { if (t.getAttribute('aria-pressed') === 'true') send('map_open', p); return; }
+    if (t.classList.contains('into')) return send('venue_open', 'map pin', venue(t));
     if (t.classList.contains('see')) { var li = t.closest('li'); return send(li.classList.contains('ev') ? 'event_open' : 'venue_open', p, text($('h3', li))); }
   });
 
