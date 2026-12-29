@@ -55,7 +55,7 @@
 
   /* The bar of sections, and the Map button, once their first places are out of view */
   function spy() {
-    var line = bar.offsetHeight + $('#top').offsetHeight + 60, a = $('#explore-top').getBoundingClientRect(), d = dining.getBoundingClientRect(), t = $('.tune', dining).getBoundingClientRect();
+    var line = bar.offsetHeight + $('#top').offsetHeight + 60, a = $('#suburbs').getBoundingClientRect(), d = dining.getBoundingClientRect(), t = $('.tune', dining).getBoundingClientRect();
     var away = a.height > 0 && a.bottom <= line - 58; bar.classList.toggle('on', away); bar.inert = !away;
     float.hidden = wide.matches || !m || !(t.bottom < line - 60 && d.bottom > innerHeight * .75);
     var now = d.bottom > line ? (cat === 'see' ? 1 : 0) : $('#markets').getBoundingClientRect().top < line ? 3 : $('#whats-on').getBoundingClientRect().top < line ? 2 : -1;
@@ -72,7 +72,7 @@
     $$('.note', li).forEach(function (n) { add(n, n.classList.contains('m') ? 'm' : ''); });
     if (c) { var p = document.createElement('p'); p.className = 'm'; p.textContent = c; box.appendChild(p); }
     var to = add($('.to', li)); $$('a', to).forEach(function (a, i) { a.className = i ? '' : 'btn'; });
-    if (li.hasAttribute('data-at') && m) { var b = document.createElement('button'); b.type = 'button'; b.className = 'text'; b.textContent = 'Show on the map'; b.onclick = function () { from = null; card.close(); locate(li); }; to.appendChild(b); }
+    if (li.hasAttribute('data-at') && m) { var b = document.createElement('button'); b.type = 'button'; b.className = 'text'; b.textContent = 'Show on the map'; b.onclick = function () { from = null; card.close(); locate(leave(li)); }; to.appendChild(b); }
     add($('.cr', li)); from = $('.see', li); card.showModal(); box.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
   }
   document.addEventListener('click', function (e) {
@@ -80,7 +80,7 @@
     if (e.target.closest('button.see, h3')) if ($('button.see', li)) open(li);
   });
   card.addEventListener('click', function (e) { if (e.target === card || e.target.closest('.x')) card.close(); });
-  card.addEventListener('close', function () { document.documentElement.style.overflow = ''; if (from) from.focus({ preventScroll: true }); });
+  card.addEventListener('close', function () { document.documentElement.style.overflow = sub.open ? 'hidden' : ''; if (from) from.focus({ preventScroll: true }); });
 
   /* What's On, from events.json. The weekly update edits only that file */
   function when(d) {
@@ -96,15 +96,18 @@
       '</p><p class="to"><a class="dir" href="' + x.href + '" target="_blank" rel="noopener" aria-label="Details of ' + n + '">Details</a></p></div></li>';
   }
   document.addEventListener('error', function (e) { var i = e.target; if (i.dataset && i.dataset.f) { var f = i.dataset.f; delete i.dataset.f; i.src = f; } }, true);
-  var row = $('#artsMount'), ctl = $('#whats-on .ctl');
-  var step = function () { var a = row.children; return a.length > 1 ? a[1].offsetLeft - a[0].offsetLeft : row.clientWidth || 1; };
-  var tell = function () { var n = row.children.length, i = Math.round(row.scrollLeft / step()), s = Math.max(1, Math.round(row.clientWidth / step())); $('output', ctl).textContent = Math.min(n, i + s) + ' / ' + n; ctl.hidden = n <= s; };
-  $$('.ar', ctl).forEach(function (b) { b.onclick = function () {
-    var by = +b.getAttribute('data-by'), end = row.scrollWidth - row.clientWidth, to = row.scrollLeft + by * step();
-    if (by > 0 && row.scrollLeft > end - 5) to = 0; if (by < 0 && row.scrollLeft < 5) to = end;
-    row.scrollTo({ left: to, behavior: still ? 'auto' : 'smooth' });
-  }; });
-  row.addEventListener('scroll', tell, { passive: true }); addEventListener('resize', tell); tell();
+  /* A row to swipe, or to step through with its arrows. Gives back what to call when its cards change */
+  function rail(row, ctl) {
+    var step = function () { var a = row.children; return a.length > 1 ? a[1].offsetLeft - a[0].offsetLeft : row.clientWidth || 1; };
+    var tell = function () { var n = row.children.length, i = Math.round(row.scrollLeft / step()), s = Math.max(1, Math.round(row.clientWidth / step())); $('output', ctl).textContent = Math.min(n, i + s) + ' / ' + n; ctl.hidden = n <= s; };
+    $$('.ar', ctl).forEach(function (b) { b.onclick = function () {
+      var by = +b.getAttribute('data-by'), end = row.scrollWidth - row.clientWidth, to = row.scrollLeft + by * step();
+      if (by > 0 && row.scrollLeft > end - 5) to = 0; if (by < 0 && row.scrollLeft < 5) to = end;
+      row.scrollTo({ left: to, behavior: still ? 'auto' : 'smooth' });
+    }; });
+    row.addEventListener('scroll', tell, { passive: true }); tell(); return tell;
+  }
+  var row = $('#artsMount'), ctl = $('#whats-on .ctl'), tell = rail(row, ctl); addEventListener('resize', tell);
   fetch('events.json?v=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     if (!d.events || !d.events.length || !d.topPicks || !d.topPicks.length) return;
     var by = {}, top = {}; d.events.forEach(function (e) { by[e.name] = e; }); d.topPicks.forEach(function (p) { top[p.name] = 1; });
@@ -114,6 +117,86 @@
     row.innerHTML = rest.map(item).join(''); row.hidden = ctl.parentNode.hidden = !rest.length; tell();
     $('#woUpdated').firstChild.data = 'Updated ' + d.updated + ', from ';
   }).catch(function () { /* the events already in the page stay */ });
+
+  /* Suburbs: a card opens that suburb's own page, made from the same places, markets and events as the rest of this page */
+  var sub = $('#sub'), subIn = $('#subIn'), subCards = $$('#subCards > li'), pushed = false, last;
+  var WHERE = [['miami', /Miami/], ['nobby-beach', /Nobby|Mermaid/], ['burleigh-heads', /Burleigh/], ['broadbeach-surfers', /Broadbeach|Surfers Paradise|HOTA/], ['currumbin', /Currumbin/]];
+  var CATS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner'], ['drinks', 'Drinks'], ['dessert', 'Dessert'], ['special', 'Special occasion']];
+  var title = function (li) { return $('h3', li).textContent; };
+  /* Every place there once, nearest first. A place under two headings keeps both */
+  function there(id, eat) {
+    var by = {}, list = [];
+    places.concat(eat ? [] : $$('#markets .line')).forEach(function (li, i) {
+      var c = li.getAttribute('data-in') || 'see'; if (li.getAttribute('data-sub') !== id || (c === 'see') === !!eat) return;
+      var n = title(li); if (by[n]) { by[n].cats += ' ' + c; return; } list.push(by[n] = { li: li, cats: c, km: +li.getAttribute('data-km') || 99, i: i });
+    });
+    return list.sort(function (a, b) { return a.km - b.km || a.i - b.i; });
+  }
+  function on_now(id) {
+    var seen = {}; return $$('#whats-on .ev').filter(function (li) {
+      var w = $('.note.m', li), d = $('.day', li), n = title(li); if (!w || seen[n] || /^Every/.test(d ? d.textContent : '')) return false; seen[n] = 1;
+      var at = WHERE.filter(function (r) { return r[1].test(w.textContent.split('. ').slice(1).join('. ') || w.textContent); })[0]; return at && at[0] === id;
+    });
+  }
+  function copy(li) { var c = li.cloneNode(true); c.real = li; c.hidden = false; c.classList.remove('wide'); $$('[id]', c).forEach(function (e) { e.removeAttribute('id'); }); return c; }
+  function part(name, note) {
+    var s = document.createElement('section'); s.innerHTML = '<div class="hd"><div><h3 class="part">' + name + '</h3>' + (note ? '<p class="m">' + note + '</p>' : '') + '</div><div class="ctl"><button type="button" class="ar" data-by="-1" aria-label="Back"></button><output></output><button type="button" class="ar r" data-by="1" aria-label="More"></button></div></div>'; subIn.appendChild(s); return s;
+  }
+  /* Pictures in a row to swipe, then the rest as short lines */
+  function fill(s, lis) {
+    $$('.tiles, .lines, .more', s).forEach(function (e) { e.remove(); }); var ctl = $('.ctl', s); ctl.hidden = true;
+    var pics = lis.filter(function (l) { return l.classList.contains('tile'); }), rest = lis.filter(function (l) { return !l.classList.contains('tile'); });
+    if (pics.length) { var u = document.createElement('ul'); u.className = pics.length > 1 ? 'tiles cards' : 'tiles'; pics.forEach(function (l) { u.appendChild(copy(l)); }); s.appendChild(u); if (pics.length > 1) u.tell = rail(u, ctl); else u.firstChild.classList.add('wide'); }
+    if (rest.length) {
+      var r = document.createElement('ul'), max = rest.length > 7 ? 6 : 7; r.className = 'lines'; rest.forEach(function (l, i) { l = copy(l); l.hidden = i >= max; r.appendChild(l); }); s.appendChild(r);
+      if (rest.length > max) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn more'; b.textContent = 'Show ' + (rest.length - max) + ' more'; b.onclick = function () { $$('li', r).forEach(function (l) { l.hidden = false; }); b.remove(); var f = $('.see, a', r.children[max]); if (f) f.focus({ preventScroll: true }); }; s.appendChild(b); }
+    }
+  }
+  function build(id) {
+    var card = subCards.filter(function (l) { return l.getAttribute('data-name') === id; })[0]; if (!card) return false; last = card;
+    var see = there(id), eat = there(id, true), now = on_now(id), name = $('strong', card).textContent, get = function (x) { return x.li; };
+    subIn.textContent = ''; var top = document.createElement('div'); top.className = 'subtop'; top.innerHTML = '<div class="photo"><h2 id="subName"></h2></div><div class="words"></div>'; subIn.appendChild(top);
+    var im = $('img', card).cloneNode(); im.removeAttribute('loading'); $('.photo', top).prepend(im); $('h2', top).textContent = name; $$('div p', card).forEach(function (p) { $('.words', top).appendChild(p.cloneNode(true)); });
+    if (see.length) fill(part('See and do', see.length > 1 ? 'Nearest first' : ''), see.map(get));
+    if (now.length) fill(part('On now', ''), now);
+    if (eat.length) {
+      var s = part('Eat and drink', eat.length + (eat.length === 1 ? ' place' : ' places') + ', nearest first'), have = CATS.filter(function (c) { return eat.some(function (x) { return x.cats.indexOf(c[0]) > -1; }); });
+      if (eat.length > 6 && have.length > 1) {
+        var g = document.createElement('div'); g.className = 'cats'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'What are you after?');
+        [['', 'All']].concat(have).forEach(function (c, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1]; set(b, !i); b.onclick = function () { $$('button', g).forEach(function (o) { set(o, o === b); }); fill(s, eat.filter(function (x) { return !c[0] || x.cats.split(' ').indexOf(c[0]) > -1; }).map(get)); }; g.appendChild(b); });
+        s.appendChild(g);
+      }
+      fill(s, eat.map(get));
+    }
+    var nx = subCards[(subCards.indexOf(card) + 1) % subCards.length], f = document.createElement('button'); f.type = 'button'; f.className = 'nextup'; f.innerHTML = '<span>Next suburb</span><strong></strong>'; $('strong', f).textContent = $('strong', nx).textContent; f.prepend($('img', nx).cloneNode()); $('img', f).alt = '';
+    f.onclick = function () { var to = nx.getAttribute('data-name'); build(to); url('replaceState', to); $('.back', sub).focus({ preventScroll: true }); }; subIn.appendChild(f);
+    subIn.scrollTop = 0; $$('.cards', subIn).forEach(function (u) { if (u.tell) u.tell(); }); return true;
+  }
+  function url(how, id) { try { history[how]({ suburb: id }, '', id ? '#suburb-' + id : location.pathname + location.search); return true; } catch (e) { return false; } }
+  function visit(id, push) {
+    if (!build(id)) return; if (!sub.open) sub.showModal(); document.documentElement.style.overflow = 'hidden'; subIn.scrollTop = 0; $$('.cards', subIn).forEach(function (u) { if (u.tell) u.tell(); });
+    if (push) pushed = url('pushState', id);
+  }
+  /* Out of the suburb page to a place's pin: the list above has to be showing that place first */
+  function leave(li) {
+    if (!li.real) return li; li = li.real; pushed = false; last = null; url('replaceState', ''); sub.close(); document.documentElement.style.overflow = '';
+    if (showing.indexOf(li) < 0) { set(walk, false); set(only, false); choose((li.getAttribute('data-in') || 'see').split(' ')[0]); } all = true; sift(); return li;
+  }
+  subCards.forEach(function (l) {
+    var id = l.getAttribute('data-name'), seen = {}, n = there(id).concat(there(id, true)).filter(function (x) { var t = title(x.li); return !seen[t] && (seen[t] = 1); }).length; $('small i', l).textContent = n + (n === 1 ? ' place, ' : ' places, ');
+    $('button', l).addEventListener('click', function () { visit(id, true); });
+  });
+  addEventListener('resize', rail($('#subCards'), $('#suburbs .ctl')));
+  addEventListener('resize', function () { if (sub.open) $$('.cards', subIn).forEach(function (u) { if (u.tell) u.tell(); }); });
+  $$('.back, .x', sub).forEach(function (b) { b.addEventListener('click', function () { sub.close(); }); });
+  sub.addEventListener('click', function (e) { if (e.target === sub) sub.close(); });
+  sub.addEventListener('close', function () {
+    document.documentElement.style.overflow = ''; if (pushed) { pushed = false; history.back(); } else if (/^#suburb-/.test(location.hash)) url('replaceState', '');
+    if (last) $('button', last).focus({ preventScroll: true });
+  });
+  /* The phone's own Back button closes the suburb, and a link to one opens it: explore.html#suburb-burleigh-heads */
+  addEventListener('popstate', function () { if (sub.open) { pushed = false; if (card.open) { from = null; card.close(); } sub.close(); } else came(true); });
+  function came(back) { var h = location.hash.match(/^#suburb-([\w-]+)$/); if (h) { visit(h[1]); if (back) pushed = true; } }
 
   /* The map: the same places as the list, with what is chosen above */
   var m, layer, marks, villa = [-28.07406, 153.44278];
@@ -187,4 +270,5 @@
   dining.classList.add('js'); map(); choose(cat);
   if (m && window.ResizeObserver) new ResizeObserver(function () { if ($('#guideMap').offsetWidth && m.getSize().x !== $('#guideMap').offsetWidth) { m.invalidateSize(); pins(); } }).observe($('#guideMap'));
   if (location.hash === '#map' && !wide.matches) flip(true);
+  came();
 })();

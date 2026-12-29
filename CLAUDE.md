@@ -142,10 +142,22 @@ owner-supplied photo tiles with click-through links + credit line — that's the
 
 ---
 
+## Explore by suburb
+
+`#suburbs` in `explore.html` is a row of five cards: Miami, Nobby Beach, Burleigh Heads, Broadbeach and Surfers, Currumbin. Each `<li data-name>` keeps its photo,
+name, time to its nearest place and, in a hidden `<div>`, its words and photo credit. `site/explore.js` builds the page a card opens from the places already on
+Explore: every `<li>` in the dining guide and markets whose `data-sub` is that name, nearest first, plus events from events.json whose address names the suburb
+(`WHERE` in `site/explore.js`). The counts on the cards work themselves out.
+- **A new place needs a `data-sub`**, taken from its street address, not its distance. The Nobby Beach strip is officially Mermaid Beach. Leave it off when no card fits (Carrara Markets, Palm Beach Farmers' Market).
+- Photos must really show that suburb, 3:4, owner's own or a free licence, with credit. Never use Experience Gold Coast's pictures.
+- `explore.html#suburb-burleigh-heads` opens a suburb directly.
+
+---
+
 ## Analytics
 
 `site/track.js` sends one event per tap, with `content_type` (part of the page) and `content_id` (which place, video or button); Google Analytics shows both as built in dimensions.
-Events: check_dates, dates_chosen, booking_started, generate_lead, book_click, airbnb_click, instagram_click, reel_open, caption_more, award_click, directions_click, reserve_click, details_click, venue_instagram, venue_open, event_open, explore_filter, map_open, map_pin, email_click, photo_open, review_open, guest_list_joined, section_view.
+Events: check_dates, dates_chosen, booking_started, generate_lead, book_click, airbnb_click, instagram_click, reel_open, caption_more, award_click, directions_click, suburb_open, reserve_click, details_click, venue_instagram, venue_open, event_open, explore_filter, map_open, map_pin, email_click, photo_open, review_open, guest_list_joined, section_view.
 Opening any page once with `?owner=1` stops counting that phone or computer (`?owner=0` counts it again). Nothing is counted away from villanobby.com. Advertising features are off.
 
 ---
