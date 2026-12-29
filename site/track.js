@@ -47,8 +47,8 @@
     if (t.classList.contains('see')) { var li = t.closest('li'); return send(li.classList.contains('ev') ? 'event_open' : 'venue_open', p, text($('h3', li))); }
   });
 
-  /* "more" on a video keeps its tap to itself, so listen on the way in */
-  var posts = $('#posts'); if (posts) posts.addEventListener('click', function (e) { var t = e.target.closest('.more'); if (t && t.getAttribute('aria-expanded') !== 'true') send('caption_more', 'life at villa nobby', text($('strong', t.closest('li')))); }, true);
+  /* "more" on a card keeps its tap to itself, so listen on the way in */
+  ['#posts', '#lovePosts'].forEach(function (id) { var row = $(id); if (row) row.addEventListener('click', function (e) { var t = e.target.closest('.more'); if (t && t.getAttribute('aria-expanded') !== 'true') send('caption_more', part(t), text($('strong', t.closest('li')))); }, true); });
 
   /* Dates picked: how many nights, which month, how far ahead. Not who */
   function chosen() {

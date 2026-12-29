@@ -126,10 +126,12 @@ explicitly instructed to leave it alone. To rotate it for a new month:
 1. Owner picks the venue (rotate categories: breakfast → dinner → drinks → dessert …; venue
    should be a ♥ Host Pick from `Villa_Nobby_Local_Guide.xlsx`). Proposed shortlist: Aug Paddock
    Bakery, Sep Bar Monte, Oct Roji Cat, Nov Gelato Gemelli, Dec Shoto, Jan Choubidou.
-2. Owner drops 3 photos into `social/` and supplies Instagram post/reel links.
-3. The new design shows one photo and the text beside it. Update in `#local-love`: month label, venue name, chips (category · distance · ♥ Host Pick),
-   blurb, Follow button handle, the three `.ll-photo` tiles (img src, alt, click-through hrefs)
-   and the photo/reel credit line.
+2. Take four to six tall photos (9:16, 900 by 1600 JPEG) from the venue's own Instagram, only with the venue's okay, into
+   `social/local-love/` as `venue-dish.jpg`, plus its round logo as `venue-logo.jpg` (96 by 96).
+3. In `#local-love` change the month label, venue name, distance, words, Directions and Follow links, then the cards: one `<li>` in
+   `#lovePosts` per photo (the post it opens, photo, alt text, @account, title, a line or two) and the photo credit. The cards share their
+   look and the "more" captions with Life at Villa Nobby on the homepage (`#posts`), so change both together in `site/hotel.css`.
+   Also change the first card of Eat and drink on the homepage and the "Local Love" badge in the dining guide.
 4. Verify in preview, push. Optimise photos first (PNG → JPEG ~85 quality; webp fine as-is).
 
 **⚠️ Instagram embed lesson (July 2026):** live IG embeds (`blockquote.instagram-media` +

@@ -32,7 +32,7 @@
 <meta property="og:locale" content="en_AU">
 <link rel="preload" href="site/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site/leaflet/leaflet.css">
-<link rel="stylesheet" href="site/hotel.css">
+<link rel="stylesheet" href="site/hotel.css?v=2">
 </head>
 <body class="guide">
 <a class="skip" href="#main">Skip to content</a>
@@ -170,20 +170,25 @@
 <button type="button" class="btn flip float" hidden>Map</button>
 </section>
 
-<!-- LOCAL LOVE: one venue a month. To change it: month, name, words, links, three photos in social/, photo credit -->
-<section class="love cream" id="local-love">
+<!-- LOCAL LOVE: one venue a month. To change it: month, name, words, links, then the cards below. Each card is one <li>: the post it opens,
+     a tall photo (9:16, 900 by 1600, in social/local-love/), the account with its small logo, a title and a line or two that opens with "more".
+     Any number of cards works, four to six look best. Only photos the venue lets us use -->
+<section class="love" id="local-love">
 <div class="say"><p class="tag">Local Love, January</p>
 <h2>Belloni Gelato</h2>
 <p class="m"><b>5&nbsp;min walk</b> Gluten free gelato, 450&nbsp;m</p>
 <p>Pastry chef Maria Belloni worked in pastry kitchens in Barcelona and Copenhagen, then at Paddock Bakery and The Langham. Now she has opened a gelateria of her own with her partner Leandro.</p>
 <p>Everything is made in house and served as desserts in handmade waffle cups: Pavlova, Cherry Pie, Marquise and Cr&egrave;me Caramel.</p>
 <p class="to"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Belloni+Gelato+Gold+Coast+QLD&amp;query_place_id=ChIJwwyxVw8DkWsR9pWRgUE1CP0" target="_blank" rel="noopener" aria-label="Directions to Belloni Gelato">Directions</a><a href="https://www.instagram.com/bellonigelato/" target="_blank" rel="noopener">Follow @bellonigelato</a></p></div>
-<div class="trio">
-<a href="https://www.instagram.com/bellonigelato/" target="_blank" rel="noopener"><img src="social/belloni-cherry-pie.jpg" alt="A hand holding the Cherry Pie gelato in front of the Belloni Gelato shop in Miami" width="740" height="800" loading="lazy"></a>
-<a href="https://www.instagram.com/bellonigelato/" target="_blank" rel="noopener"><img src="social/belloni-founders.jpg" alt="Maria and Leandro of Belloni Gelato standing outside their shop" width="740" height="800" loading="lazy"></a>
-<a href="https://www.instagram.com/bellonigelato/" target="_blank" rel="noopener"><img src="social/belloni-creme-caramel.jpg" alt="Close up of the Cr&egrave;me Caramel gelato in a handmade waffle cup" width="740" height="800" loading="lazy"></a>
-<p class="m">Photos: <a href="https://www.instagram.com/bellonigelato/" target="_blank" rel="noopener">@bellonigelato</a></p>
-</div>
+<div class="posts"><div class="ctl"><button type="button" class="ar" data-by="-1" aria-label="Previous photo"></button><output></output><button type="button" class="ar r" data-by="1" aria-label="Next photo"></button></div>
+<div class="slides"><ul class="cards" id="lovePosts" tabindex="0" aria-label="Belloni Gelato, photos from their Instagram">
+<li><a href="https://www.instagram.com/bellonigelato/p/Dg3vY1_mUAh/" target="_blank" rel="noopener" aria-label="Open the post on Instagram: Cherry Pie"><img src="social/local-love/belloni-cherry-pie.jpg" alt="A hand holding the Cherry Pie gelato in front of the Belloni Gelato shop in Miami" loading="lazy" width="900" height="1600"></a><div class="cap"><small><img src="social/local-love/belloni-logo.jpg" alt="" width="24" height="24">@bellonigelato</small><strong>Cherry Pie</strong><p id="love0"><span>Sour cherry sorbet with meringue shards, a mini cherry pie, whipped cream and a fresh cherry on top.</span> <button type="button" class="more" aria-expanded="false" aria-controls="love0" hidden>more</button></p></div></li>
+<li><a href="https://www.instagram.com/bellonigelato/p/DhM5S4jPrS3/" target="_blank" rel="noopener" aria-label="Open the post on Instagram: Maria and Leandro"><img src="social/local-love/belloni-maria-and-leandro.jpg" alt="Maria and Leandro of Belloni Gelato standing outside their shop" loading="lazy" width="900" height="1600"></a><div class="cap"><small><img src="social/local-love/belloni-logo.jpg" alt="" width="24" height="24">@bellonigelato</small><strong>Maria and Leandro</strong><p id="love1"><span>Pastry chef Maria Belloni and her partner Leandro, outside their new gelateria in Miami.</span> <button type="button" class="more" aria-expanded="false" aria-controls="love1" hidden>more</button></p></div></li>
+<li><a href="https://www.instagram.com/bellonigelato/reel/Dg4SpL1Bttz/" target="_blank" rel="noopener" aria-label="Open the post on Instagram: Crème Caramel"><img src="social/local-love/belloni-creme-caramel.jpg" alt="Close up of the Crème Caramel gelato in a handmade waffle cup" loading="lazy" width="900" height="1600"></a><div class="cap"><small><img src="social/local-love/belloni-logo.jpg" alt="" width="24" height="24">@bellonigelato</small><strong>Crème Caramel</strong><p id="love2"><span>Crème caramel gelato topped with baked flan, caramel sauce and crunchy caramel powder.</span> <button type="button" class="more" aria-expanded="false" aria-controls="love2" hidden>more</button></p></div></li>
+<li><a href="https://www.instagram.com/bellonigelato/p/Dg8lFlLE8vY/" target="_blank" rel="noopener" aria-label="Open the post on Instagram: Pavlova"><img src="social/local-love/belloni-pavlova.jpg" alt="A hand holding the Pavlova gelato, with meringue drops and passionfruit sauce, in front of the shop" loading="lazy" width="900" height="1600"></a><div class="cap"><small><img src="social/local-love/belloni-logo.jpg" alt="" width="24" height="24">@bellonigelato</small><strong>Pavlova</strong><p id="love3"><span>Vanilla soft serve with passionfruit sauce and crisp coconut meringue drops, in a handmade waffle cup.</span> <button type="button" class="more" aria-expanded="false" aria-controls="love3" hidden>more</button></p></div></li>
+<li><a href="https://www.instagram.com/bellonigelato/p/Dg6_CzLGfq_/" target="_blank" rel="noopener" aria-label="Open the post on Instagram: Marquise"><img src="social/local-love/belloni-marquise.jpg" alt="A hand holding the Marquise chocolate gelato, topped with brownie, in front of the shop" loading="lazy" width="900" height="1600"></a><div class="cap"><small><img src="social/local-love/belloni-logo.jpg" alt="" width="24" height="24">@bellonigelato</small><strong>Marquise</strong><p id="love4"><span>Dark chocolate gelato with toffee sauce and a hazelnut brownie with dulce de leche.</span> <button type="button" class="more" aria-expanded="false" aria-controls="love4" hidden>more</button></p></div></li>
+</ul></div>
+<p class="m">Photos: <a href="https://www.instagram.com/bellonigelato/" target="_blank" rel="noopener">@bellonigelato</a></p></div>
 </section>
 
 <section class="whatson blush" id="whats-on">
@@ -258,9 +263,9 @@
 <p class="legal"><span>&copy; Villa Nobby. Miami, Gold Coast, Queensland 4220</span><a href="https://www.airbnb.com.au/e/hostawards26au" target="_blank" rel="noopener">Best New Host finalist, Airbnb Host Awards 2026</a><a href="mailto:hello@villanobby.com">hello@villanobby.com</a><a href="privacy.html">Privacy</a></p>
 </footer>
 <script src="site/leaflet/leaflet.js" defer></script>
-<script src="site/hotel.js" defer></script>
+<script src="site/hotel.js?v=2" defer></script>
 <script src="site/explore.js" defer></script>
-<script src="site/track.js" defer></script>
+<script src="site/track.js?v=2" defer></script>
 <!-- MailerLite -->
 <script>function ml_webform_success_38781269(){var $=window.ml_jQuery||window.jQuery;$('.ml-subscribe-form-38781269 .row-success').show();$('.ml-subscribe-form-38781269 .row-form').hide();}</script>
 <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v95037e5bac78f29ed026832ca21a7c7b" defer></script>

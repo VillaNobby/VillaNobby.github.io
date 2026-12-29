@@ -19,6 +19,48 @@
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, end, { passive: true }); }); hold.observe(document.body); setTimeout(end, 4000);
   })();
 
+  /* A row of cards to swipe or step through */
+  var slider = function (ul) {
+    var ctl = $('.ctl', ul.closest('section')), out = $('output', ctl);
+    var step = function () { var a = ul.children; return a.length > 1 ? a[1].offsetLeft - a[0].offsetLeft : ul.clientWidth; };
+    var tell = function () { var n = ul.children.length, i = Math.round(ul.scrollLeft / step()), seen = Math.max(1, Math.round(ul.clientWidth / step())); out.textContent = (seen > 1 ? Math.min(n, i + seen) : i + 1) + ' / ' + n; };
+    $$('.ar', ctl).forEach(function (b) { b.onclick = function () {
+      var by = +b.getAttribute('data-by'), end = ul.scrollWidth - ul.clientWidth, to = ul.scrollLeft + by * step();
+      if (by > 0 && ul.scrollLeft > end - 5) to = 0; if (by < 0 && ul.scrollLeft < 5) to = end;
+      ul.scrollTo({ left: to, behavior: still ? 'auto' : 'smooth' });
+    }; });
+    ul.addEventListener('scroll', tell, { passive: true }); addEventListener('resize', tell); tell(); return tell;
+  };
+
+  /* The caption on a tall card shows one line that ends in "more"; a tap opens all of it on the card, and a second tap closes it */
+  var captions = function (cards) {
+    var words = function (c) { c.box = $('.cap', c.li); c.p = $('p', c.box); c.t2 = $('span', c.p); c.all = c.t2.textContent; c.more = $('.more', c.p); };
+    var trim = function (c) {
+      if (c.full || !c.p.offsetWidth) return;
+      var line = parseFloat(getComputedStyle(c.p).lineHeight) * 1.5, tall = function () { var r = (c.more.hidden ? c.t2 : c.more).getClientRects(); return r[r.length - 1].bottom - c.p.getBoundingClientRect().top > line; };
+      c.t2.textContent = c.all; c.more.hidden = true; c.box.classList.remove('cut'); if (!tall()) return;
+      c.more.hidden = false; var w = c.all.split(' '), lo = 1, hi = w.length;
+      while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); c.t2.textContent = w.slice(0, mid).join(' ').replace(/[,.…]+$/, '') + '…'; if (tall()) hi = mid - 1; else lo = mid; }
+      c.t2.textContent = w.slice(0, lo).join(' ').replace(/[,.…]+$/, '') + '…'; c.box.classList.add('cut');
+    };
+    var open = function (c, yes) { if (!!c.full === yes) return; c.full = yes; c.li.classList.toggle('full', yes); c.more.textContent = yes ? 'less' : 'more'; c.more.setAttribute('aria-expanded', yes); if (yes) { c.t2.textContent = c.all; c.p.scrollTop = 0; } else trim(c); };
+    cards.forEach(function (c) {
+      words(c); trim(c);
+      c.more.addEventListener('click', function (e) { e.stopPropagation(); var yes = !c.full; cards.forEach(function (x) { open(x, x === c && yes); }); });
+      c.box.addEventListener('click', function () { open(c, false); });
+      c.li.addEventListener('keydown', function (e) { if (e.key === 'Escape' && c.full) { open(c, false); c.more.focus({ preventScroll: true }); } });
+    });
+    var again = function () { cards.forEach(trim); }; addEventListener('resize', again); if (document.fonts) document.fonts.ready.then(again);
+    return open;
+  };
+
+  /* Local Love on Explore: the same cards, with photos. A caption left open closes once its card is swiped away */
+  var love = $('#lovePosts');
+  if (love) {
+    slider(love); var said = $$('li', love).map(function (li) { return { li: li }; }), say = captions(said), shut = 0;
+    love.addEventListener('scroll', function () { clearTimeout(shut); shut = setTimeout(function () { var r = love.getBoundingClientRect(); said.forEach(function (c) { var b = c.li.getBoundingClientRect(); if (Math.min(b.right, r.right) - Math.max(b.left, r.left) < b.width / 2) say(c, false); }); }, 120); }, { passive: true });
+  }
+
   if (!$('.hero')) return;
 
   /* Opening photos change slowly, and can be paused; the location photo widens as you reach it */
@@ -33,19 +75,6 @@
   count.addEventListener('click', function () { run = !run; mark(); if (run && ready()) turn(); });
   var grow = $('#grow'), size = function () { grow.style.setProperty('--k', still ? 1 : Math.max(0, Math.min(1, 1.15 - grow.getBoundingClientRect().top / innerHeight * 1.3)).toFixed(3)); };
   addEventListener('scroll', size, { passive: true }); addEventListener('resize', size); size();
-
-  /* A row of cards to swipe or step through */
-  var slider = function (ul) {
-    var ctl = $('.ctl', ul.closest('section')), out = $('output', ctl);
-    var step = function () { var a = ul.children; return a.length > 1 ? a[1].offsetLeft - a[0].offsetLeft : ul.clientWidth; };
-    var tell = function () { var n = ul.children.length, i = Math.round(ul.scrollLeft / step()), seen = Math.max(1, Math.round(ul.clientWidth / step())); out.textContent = (seen > 1 ? Math.min(n, i + seen) : i + 1) + ' / ' + n; };
-    $$('.ar', ctl).forEach(function (b) { b.onclick = function () {
-      var by = +b.getAttribute('data-by'), end = ul.scrollWidth - ul.clientWidth, to = ul.scrollLeft + by * step();
-      if (by > 0 && ul.scrollLeft > end - 5) to = 0; if (by < 0 && ul.scrollLeft < 5) to = end;
-      ul.scrollTo({ left: to, behavior: still ? 'auto' : 'smooth' });
-    }; });
-    ul.addEventListener('scroll', tell, { passive: true }); addEventListener('resize', tell); tell(); return tell;
-  };
 
   slider($('#places'));
 
@@ -69,24 +98,7 @@
       c.t = setTimeout(function () { if (c.v.currentTime < .1) picture(c); }, 2500);
     };
     var stop = function (c) { if (!c.on) return; c.on = false; clearTimeout(c.t); mark(c); c.v.pause(); if (c.mv) { c.mv.parentNode.removeChild(c.mv); c.mv = null; } };
-    /* The caption shows one line that ends in "more"; a tap opens all of it on the card, and a second tap closes it */
-    var words = function (c) { c.box = $('.cap', c.li); c.p = $('p', c.box); c.t2 = $('span', c.p); c.all = c.t2.textContent; c.more = $('.more', c.p); };
-    var trim = function (c) {
-      if (c.full || !c.p.offsetWidth) return;
-      var line = parseFloat(getComputedStyle(c.p).lineHeight) * 1.5, tall = function () { var r = (c.more.hidden ? c.t2 : c.more).getClientRects(); return r[r.length - 1].bottom - c.p.getBoundingClientRect().top > line; };
-      c.t2.textContent = c.all; c.more.hidden = true; c.box.classList.remove('cut'); if (!tall()) return;
-      c.more.hidden = false; var w = c.all.split(' '), lo = 1, hi = w.length;
-      while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); c.t2.textContent = w.slice(0, mid).join(' ').replace(/[,.…]+$/, '') + '…'; if (tall()) hi = mid - 1; else lo = mid; }
-      c.t2.textContent = w.slice(0, lo).join(' ').replace(/[,.…]+$/, '') + '…'; c.box.classList.add('cut');
-    };
-    var open = function (c, yes) { if (!!c.full === yes) return; c.full = yes; c.li.classList.toggle('full', yes); c.more.textContent = yes ? 'less' : 'more'; c.more.setAttribute('aria-expanded', yes); if (yes) { c.t2.textContent = c.all; c.p.scrollTop = 0; } else trim(c); };
-    cards.forEach(function (c) {
-      words(c); trim(c);
-      c.more.addEventListener('click', function (e) { e.stopPropagation(); var yes = !c.full; cards.forEach(function (x) { open(x, x === c && yes); }); });
-      c.box.addEventListener('click', function () { open(c, false); });
-      c.li.addEventListener('keydown', function (e) { if (e.key === 'Escape' && c.full) { open(c, false); c.more.focus({ preventScroll: true }); } });
-    });
-    var again = function () { cards.forEach(trim); }; addEventListener('resize', again); if (document.fonts) document.fonts.ready.then(again);
+    var open = captions(cards);
     cards.forEach(function (c) {
       c.v.muted = true; mark(c);
       c.v.addEventListener('timeupdate', function () { if (c.on && !c.mv && c.v.currentTime > 0) c.v.classList.add('on'); });
