@@ -144,6 +144,8 @@ owner-supplied photo tiles with click-through links + credit line — that's the
 
 ## Explore by suburb
 
+Places added 29 December 2026: John Laws Park, Astra Lumina (its own evening ticket, not the daytime sanctuary) and Tarte Beach House. HOTA is 18 min drive everywhere, in events.json too.
+
 `#suburbs` in `explore.html` is a row of five cards: Miami, Nobby Beach, Burleigh Heads, Broadbeach and Surfers, Currumbin. Each `<li data-name>` keeps its photo,
 name, time to its nearest place and, in a hidden `<div>`, its words and photo credit. `site/explore.js` builds the page a card opens from the places already on
 Explore: every `<li>` in the dining guide and markets whose `data-sub` is that name, nearest first, plus events from events.json whose address names the suburb

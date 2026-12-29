@@ -34,7 +34,7 @@ def home(m):
 
 
 x = open('explore.html', encoding='utf-8').read()
-x = re.sub(r'<li class="tile" data-in.*?</li>', explore, x, flags=re.S)
+x = re.sub(r'<li class="tile" data-sub.*?</li>', explore, x, flags=re.S)
 open('explore.html', 'w', encoding='utf-8').write(x)
 i = open('index.html', encoding='utf-8').read(); a = i.index('id="places"'); b = i.index('</ul>', a)
 part = re.sub(r'<li>.*?</li>', home, i[a:b], flags=re.S); i = i[:a] + part + i[b:]

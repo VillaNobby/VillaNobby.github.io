@@ -212,7 +212,7 @@
   function pins() {
     if (!m) return; layer.clearLayers(); marks = []; var pts = [villa];
     showing.forEach(function (li) {
-      var at = li.getAttribute('data-at'); if (!at) return; at = at.split(',').map(Number); pts.push(at);
+      var at = li.getAttribute('data-at'); if (!at) return; at = at.split(',').map(Number); if (li.getAttribute('data-km') < 5 || /see/.test(li.getAttribute('data-in'))) pts.push(at); /* a meal further away keeps its pin, but the map opens close to the villa */
       var gold = !!$('.see .hp', li), name = $('h3', li).textContent, love = name === 'Belloni Gelato';
       var k = L.marker(at, { title: name, alt: name + (gold ? ', ' + $('.hp', li).textContent : ''), zIndexOffset: love ? 3000 : gold ? 2000 : 0, icon: L.divIcon({ className: gold ? 'gold' : 'dot', html: '<i></i>', iconSize: [28, 28], iconAnchor: [14, 14] }) }); k.on('add', function () { var e = k.getElement(), s = document.createElement('span'); s.className = 'nm'; s.textContent = name; e.appendChild(s); });
       var pop = document.createElement('div'), im = $('.see img', li); if (im) { var c = im.cloneNode(); c.className = 'pp'; c.removeAttribute('loading'); pop.appendChild(c); }
