@@ -115,8 +115,8 @@ cache-busted (`?v=<timestamp>`) so updated data shows on the next page load.
 - Shows visits, the path to a booking, taps, months looked at, sections reached, top places, videos and photos, sources, cities, devices, pages
 
 ### 5. Weekly MailerLite Form Sync (Sunday 9:05 AM)
-- Checks MailerLite embed code is current in index.html
-- Updates if the form embed has changed
+- Checks that the MailerLite form in index.html still points at form 38781269 (account 2210061)
+- ⚠️ **Report only, never edit index.html.** The form is restyled by hand to match the hotel design, so it differs from MailerLite's own embed code on purpose. Pasting their code in would break the page. If the form id or action address has changed, report it to the owner
 
 ### 6. Monthly "Local Love" feature rotation (MANUAL for now)
 The `#local-love` section at the top of `explore.html` spotlights one local venue per month
