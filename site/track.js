@@ -10,9 +10,11 @@
   };
   var $ = function (s, r) { return (r || document).querySelector(s); }, text = function (e) { return e ? e.textContent.replace(/\s+/g, ' ').replace(/\u2019/g, "'").trim() : ''; };
   var PARTS = { home: 'opening photos', welcome: 'welcome', gallery: 'suite photos', amenities: 'in the suite', booking: 'booking form', location: 'location', eat: 'eat and drink', reviews: 'reviews', instagram: 'life at villa nobby', rules: 'house essentials', 'explore-top': 'explore top', suburbs: 'suburbs', dining: 'dining guide', 'local-love': 'local love', 'whats-on': "what's on", markets: 'markets', privacy: 'privacy' };
+  /* An open suburb gives its name to every tap inside it, a place card opened from it included */
+  var suburb = function () { var s = $('#sub[open]'); return s ? 'suburb: ' + text($('h2', s)) : ''; };
   var part = function (e) {
     if (e.closest('.top')) return 'header'; if (e.closest('.menu')) return 'menu'; if (e.closest('.strip')) return 'top strip'; if (e.closest('.check')) return 'dates bar';
-    if (e.closest('#card')) return 'place card'; if (e.closest('.leaflet-popup')) return 'map pin'; if (e.closest('#sub')) return 'suburb page'; if (e.closest('.foot')) return 'footer'; if (e.closest('#stay')) return 'calendar';
+    if (e.closest('#card')) return suburb() || 'place card'; if (e.closest('.leaflet-popup')) return 'map pin'; if (e.closest('#sub')) return suburb() || 'suburb page'; if (e.closest('.foot')) return 'footer'; if (e.closest('#stay')) return 'calendar';
     var s = e.closest('section[id]'); return s && PARTS[s.id] || 'page';
   };
   /* The venue or event a link belongs to */
@@ -30,7 +32,7 @@
       if (/instagram\.com\/villanobby/.test(h)) return send('instagram_click', p);
       if (/instagram\.com/.test(h)) return send('venue_instagram', p, venue(t) || h.split('/')[3]);
       if (/google\.[a-z.]+\/maps/.test(h)) return send('directions_click', p, venue(t));
-      if (/openstreetmap/.test(h)) return;
+      if (/openstreetmap|\/\/unsplash\.com/.test(h)) return; /* map and photo credits */
       if (/^https?:/.test(h) && t.host !== location.host) return send(/reserve|book/i.test(text(t)) ? 'reserve_click' : 'details_click', p, venue(t) || t.host);
       if (/#(booking|dates)$/.test(h)) return send('book_click', p);
       if (t.hasAttribute('data-cat')) return send('explore_filter', p, text(t));
@@ -40,7 +42,8 @@
     if (t.id === 'keep') return chosen();
     if (t.classList.contains('ph')) return send('photo_open', p, text($('span', t.closest('li'))));
     if (t.closest('#quotes')) return send('review_open', p); /* never whose review */
-    if (t.closest('.subs li, .nextup')) return send('suburb_open', p, text($('strong', t) || t));
+    if (t.closest('.nextup')) return send('suburb_open', 'next suburb', text($('strong', t))); /* its suburb has already given way to the next */
+    if (t.closest('.subs li')) return send('suburb_open', p, text($('strong', t)));
     if (t.closest('.cats')) return send('explore_filter', p, text(t));
     if (t.id === 'walk' || t.id === 'only') { if (t.getAttribute('aria-pressed') === 'true') send('explore_filter', p, text(t)); return; }
     if (t.id === 'more') return send('explore_filter', p, 'Show all');

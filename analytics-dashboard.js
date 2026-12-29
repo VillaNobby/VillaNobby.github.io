@@ -19,7 +19,7 @@ const TAPS = {
   check_dates: 'Check dates', book_click: 'Book your stay', airbnb_click: 'Airbnb', reel_open: 'Life at Villa Nobby videos', instagram_click: 'Instagram page',
   caption_more: 'More, on a video', photo_open: 'Suite photos', review_open: 'Guest reviews', award_click: 'Host Awards', directions_click: 'Directions',
   reserve_click: 'Reserve a table', details_click: 'Event details', venue_instagram: 'A venue on Instagram', venue_open: 'A place in the guide', event_open: 'An event',
-  explore_filter: 'Guide filters', map_open: 'Map opened', map_pin: 'Map pins', email_click: 'Email', guest_list_joined: 'Guest list sign ups',
+  suburb_open: 'A suburb card', explore_filter: 'Guide filters', map_open: 'Map opened', map_pin: 'Map pins', email_click: 'Email', guest_list_joined: 'Guest list sign ups',
 };
 const STEPS = [['Visited', null], ['Tapped Check dates', 'check_dates'], ['Chose dates', 'dates_chosen'], ['Started the form', 'booking_started'], ['Sent a request', 'generate_lead']];
 const ITEMS = [
@@ -42,7 +42,8 @@ async function collect(client) {
   const only = (list) => ({ dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: list } } } });
   const events = [...Object.keys(TAPS), 'dates_chosen', 'booking_started', 'generate_lead'];
   const both = { dateRanges: [NOW, BEFORE] };
-  const [totals, days, eventDays, channels, devices, pages, cities, taps, items, sections] = await Promise.all([
+  const inside = { dimensionFilter: { filter: { fieldName: 'contentType', stringFilter: { matchType: 'BEGINS_WITH', value: 'suburb: ' } } } };
+  const [totals, days, eventDays, channels, devices, pages, cities, taps, items, sections, pageTaps, suburbTaps] = await Promise.all([
     ask([], ['sessions', 'activeUsers', 'screenPageViews', 'averageSessionDuration', 'bounceRate'], both),
     ask(['date'], ['sessions', 'activeUsers', 'screenPageViews']),
     ask(['date', 'eventName'], ['eventCount'], only(['check_dates', 'generate_lead'])),
@@ -51,10 +52,12 @@ async function collect(client) {
     ask(['pagePath'], ['screenPageViews']),
     ask(['city'], ['activeUsers']),
     ask(['eventName'], ['eventCount', 'totalUsers'], { ...both, ...only(events) }),
-    ask(['eventName', 'contentId'], ['eventCount'], only([...new Set(ITEMS.flatMap((i) => i[1])), 'dates_chosen'])),
+    ask(['eventName', 'contentId'], ['eventCount'], only([...new Set(ITEMS.flatMap((i) => i[1])), 'dates_chosen', 'suburb_open'])),
     ask(['contentId', 'pagePath'], ['totalUsers'], only(['section_view'])),
+    ask(['eventName', 'pagePath'], ['eventCount'], only(Object.keys(TAPS))),
+    ask(['contentType', 'eventName', 'contentId'], ['eventCount'], inside),
   ]);
-  return { totals, days, eventDays, channels, devices, pages, cities, taps, items, sections };
+  return { totals, days, eventDays, channels, devices, pages, cities, taps, items, sections, pageTaps, suburbTaps };
 }
 
 /* ---------- the page ---------- */
@@ -88,6 +91,12 @@ function change(now, before) {
   return `<small>${p ? `${p > 0 ? '▲ Up' : '▼ Down'} ${Math.abs(p)}% on` : 'Same as'} the 28 days before</small>`;
 }
 
+/* Taps on one page, the suburbs opened, and what was tapped inside each suburb */
+const pageTaps = (data, page) => sum(data.pageTaps.filter((r) => PAGES[r.d[1]] === page), (r) => TAPS[r.d[0]]);
+const suburbs = (data) => sum(data.items.filter((r) => r.d[0] === 'suburb_open'), (r) => clean(r.d[1]));
+const INSIDE = { directions_click: 'directions', venue_instagram: 'Instagram', details_click: 'details', reserve_click: 'table' };
+const inSuburbs = (data) => sum(data.suburbTaps.filter((r) => r.d[1] !== 'suburb_open'), (r) => { const n = clean(r.d[2]), what = INSIDE[r.d[1]] || (r.d[1] === 'explore_filter' && 'filter'); return n && `${n}${what ? `, ${what}` : ''} (${r.d[0].slice(8)})`; });
+
 function read(data) {
   const range = (rows, name) => rows.filter((r) => r.d[r.d.length - 1] === name), empty = { m: [0, 0, 0, 0, 0] };
   const t = (range(data.totals, 'now')[0] || empty).m, b = (range(data.totals, 'before')[0] || empty).m;
@@ -105,7 +114,6 @@ function generateHtml(data, generated, example) {
     ['Check dates taps', ev('check_dates', 'now', 0), ev('check_dates', 'before', 0), dailyEvent('check_dates')], ['Booking requests', ev('generate_lead', 'now', 0), ev('generate_lead', 'before', 0), dailyEvent('generate_lead')],
   ].map(([n, v, was, s]) => `<div class="kpi"><h3>${n}</h3><strong>${fmt(v)}</strong>${change(v, was)}${spark(s)}</div>`).join('');
   const steps = STEPS.map(([n, e]) => [n, e ? ev(e, 'now', 1) : t[1]]);
-  const taps = Object.keys(TAPS).map((k) => [TAPS[k], ev(k, 'now', 0)]).filter((x) => x[1]).sort((x, y) => y[1] - x[1]);
   const items = ITEMS.map(([n, from, hint]) => `<section><h2>${n}</h2><p class="hint">${hint}</p>${bars(sum(data.items.filter((r) => from.includes(r.d[0])), (r) => clean(r.d[1])), { max: 6 })}</section>`).join('');
   const month = (k) => { const m = /^(\d{4})-(\d\d)$/.exec(k); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, 1)).toLocaleString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : ''; };
   const parts = (explore) => bars(sum(data.sections.filter((r) => /explore/.test(r.d[1]) === explore), (r) => { const s = clean(r.d[0]); return s && s[0].toUpperCase() + s.slice(1); }), { max: 12 });
@@ -129,7 +137,7 @@ h1{font-size:22px;line-height:1.2;font-weight:600}h2{font-size:15px;font-weight:
 .spark{display:block;width:100%;height:34px;margin-top:6px}.spark polygon{fill:#2bb3a3;opacity:.16}.spark polyline{fill:none;stroke:#2bb3a3;stroke-width:2;vector-effect:non-scaling-stroke}
 .main{display:grid;gap:18px;min-width:0}.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .two.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.bars{list-style:none;margin-top:10px}.bars li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:5px 0 11px}
-.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars b{font-weight:600;font-variant-numeric:tabular-nums}.bars i{display:inline-block;min-width:3em;text-align:right;font-style:normal;font-weight:400;color:#a5bcbd}
+.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wrap .bars span{white-space:normal}.bars b{font-weight:600;font-variant-numeric:tabular-nums}.bars i{display:inline-block;min-width:3em;text-align:right;font-style:normal;font-weight:400;color:#a5bcbd}
 .bars em{position:absolute;left:0;bottom:4px;height:4px;border-radius:0 4px 4px 0;background:#2bb3a3}
 .none{margin-top:10px}.more{margin-top:4px}
 @media(min-width:1000px){.page{grid-template-columns:290px minmax(0,1fr)}.side{align-self:start;position:sticky;top:18px}}
@@ -151,7 +159,12 @@ ${bars(steps, { of: Math.max(1, t[1]) })}
 <div class="main">
 <div class="kpis">${cards}</div>
 <div class="two">
-<section><h2>What guests tapped</h2><p class="hint">Number of taps</p>${bars(taps, { max: 12 })}</section>
+<section><h2>Taps on the homepage</h2><p class="hint">Number of taps</p>${bars(pageTaps(data, 'Homepage'), { max: 12 })}</section>
+<section><h2>Taps on Explore</h2><p class="hint">Number of taps</p>${bars(pageTaps(data, 'Explore'), { max: 12 })}</section>
+</div>
+<div class="two">
+<section><h2>Suburbs guests opened</h2><p class="hint">Taps on a suburb card</p>${bars(suburbs(data), { max: 5 })}</section>
+<section class="wrap"><h2>Taps inside the suburbs</h2><p class="hint">Places, events and directions, with the suburb</p>${bars(inSuburbs(data), { max: 8 })}</section>
 <section><h2>Months guests looked at</h2><p class="hint">Check in month, each time dates were chosen</p>${bars(sum(data.items.filter((r) => r.d[0] === 'dates_chosen'), (r) => month(r.d[1])), { max: 12 })}</section>
 </div>
 <div class="two">
@@ -178,6 +191,7 @@ function print(data) {
   console.log(`  ${'Average visit'.padEnd(32)} ${mins(t[3])}\n  ${'Bounce rate'.padEnd(32)} ${(t[4] * 100).toFixed(1)}%`);
   list('Path to a booking, people', STEPS.map(([n, e]) => [n, e ? ev(e, 'now', 1) : t[1]]));
   list('Taps', Object.keys(TAPS).map((k) => [TAPS[k], ev(k, 'now', 0)]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]));
+  list('Taps on the homepage', pageTaps(data, 'Homepage')); list('Taps on Explore', pageTaps(data, 'Explore')); list('Suburbs guests opened', suburbs(data)); list('Taps inside the suburbs', inSuburbs(data).slice(0, 10));
   list('Sources, visits', sum(data.channels, (r) => r.d[0])); list('Devices, visits', sum(data.devices, (r) => r.d[0])); list('Pages, views', sum(data.pages, (r) => r.d[0]).slice(0, 5));
 }
 

@@ -112,7 +112,7 @@ cache-busted (`?v=<timestamp>`) so updated data shows on the next page load.
 ### 4. Weekly Analytics Report (Monday 6:08 AM)
 - Runs `node analytics-dashboard.js`
 - Writes `analytics-dashboard.html`: the last 28 days against the 28 before
-- Shows visits, the path to a booking, taps, months looked at, sections reached, top places, videos and photos, sources, cities, devices, pages
+- Shows visits, the path to a booking, taps on each page, suburbs opened and what was tapped inside them, months looked at, sections reached, top places, videos and photos, sources, cities, devices, pages
 
 ### 5. Weekly MailerLite Form Sync (Sunday 9:05 AM)
 - Checks that the MailerLite form in index.html still points at form 38781269 (account 2210061)
@@ -158,7 +158,7 @@ Explore: every `<li>` in the dining guide and markets whose `data-sub` is that n
 
 ## Analytics
 
-`site/track.js` sends one event per tap, with `content_type` (part of the page) and `content_id` (which place, video or button); Google Analytics shows both as built in dimensions.
+`site/track.js` sends one event per tap, with `content_type` (part of the page) and `content_id` (which place, video or button); Google Analytics shows both as built in dimensions. A tap inside an open suburb has `content_type` "suburb: NAME", so the report can say where it happened.
 Events: check_dates, dates_chosen, booking_started, generate_lead, book_click, airbnb_click, instagram_click, reel_open, caption_more, award_click, directions_click, suburb_open, reserve_click, details_click, venue_instagram, venue_open, event_open, explore_filter, map_open, map_pin, email_click, photo_open, review_open, guest_list_joined, section_view.
 Opening any page once with `?owner=1` stops counting that phone or computer (`?owner=0` counts it again). Nothing is counted away from villanobby.com. Advertising features are off.
 
