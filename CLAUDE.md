@@ -14,7 +14,7 @@ Villa Nobby is a luxury Japandi-inspired guest suite in Miami, Gold Coast, Queen
 
 ## No personal details on the website
 
-Owner's request, 30 December 2026: no email address, phone number, street address or surname on any page, in page code, form messages or files the site serves. Guests write through the booking request form (it needs dates) or Instagram. Don't put an email link back.
+Owner's request, 30 December 2026: no email address, phone number, street address, surname or host's first name on any page, in page code, form messages or files the site serves. Guests write through the booking request form (it needs dates) or Instagram. Don't put an email link back. The site speaks as "we" and signs off as "The Villa Nobby team". Guest reviews stay as the guests wrote them.
 
 ## Key files
 

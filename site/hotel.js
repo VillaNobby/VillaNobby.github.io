@@ -183,7 +183,7 @@
     keep.disabled = !to;
     var q = to && quote(from, to), est = $('#estimate'), b = document.createElement('strong');
     if (q) { b.textContent = 'Estimated total ' + money(q.total) + (q.off ? ', with ' + q.off + '% off ' + money(q.full) : ''); note.append(document.createElement('br'), b); }
-    est.hidden = !to; est.textContent = !to ? '' : many(nights(from, to)) + '. ' + (q ? 'Estimated total ' + money(q.total) + ' for the suite, ' + (q.off ? 'with ' + q.off + '% off and ' : 'with ') + 'no cleaning fee. ' : '') + 'Valentino confirms the ' + (q ? 'final ' : '') + 'price before you pay.';
+    est.hidden = !to; est.textContent = !to ? '' : many(nights(from, to)) + '. ' + (q ? 'Estimated total ' + money(q.total) + ' for the suite, ' + (q.off ? 'with ' + q.off + '% off and ' : 'with ') + 'no cleaning fee. ' : '') + 'We confirm the ' + (q ? 'final ' : '') + 'price before you pay.';
     $('#nightsIn').value = to ? nights(from, to) : ''; $('#totalIn').value = q ? money(q.total) + ' AUD, website estimate' : '';
   };
   /* The discount, said before any dates are picked. The words come from rates.json, so they go when the prices do */
