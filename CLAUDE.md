@@ -162,6 +162,7 @@ A tram time is the ride from Christine Avenue on Translink's L1 timetable (30 De
 name, time to its nearest place and, in a hidden `<div>`, its words and photo credit. `site/explore.js` builds the page a card opens from the places already on
 Explore: every `<li>` in the dining guide and markets whose `data-sub` is that name, nearest first, plus events from events.json whose address names the suburb
 (`WHERE` in `site/explore.js`). The counts on the cards work themselves out.
+The Broadbeach and Surfers card is the exception: it shows the homepage's two tram times (Broadbeach 13, Surfers Paradise 22), not its nearest place. Change both pages together.
 - **A new place needs a `data-sub`**, taken from its street address, not its distance. The Nobby Beach strip is officially Mermaid Beach. Leave it off when no card fits (Carrara Markets, Palm Beach Farmers' Market).
 - Photos must really show that suburb, 3:4, owner's own or a free licence, with credit. Never use Experience Gold Coast's pictures.
 - `explore.html#suburb-burleigh-heads` opens a suburb directly.
