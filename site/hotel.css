@@ -314,3 +314,4 @@ p,dd{text-wrap:pretty}
 /* A venue whose photo we may not use yet shows a drawing, see scripts/venue_photos.py */
 #places .none{aspect-ratio:1;display:grid;place-items:center;background:var(--blush)}#places .none .ico{width:42%;height:42%;stroke-width:1}
 .end .m a,.card .cr a{color:inherit;text-underline-offset:.3em}
+#found+#how{margin:4px 0 16px;max-width:66ch}#found:has(+#how){margin-bottom:0}.near .m{margin-top:10px}

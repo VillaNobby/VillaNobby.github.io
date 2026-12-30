@@ -26,9 +26,9 @@
     say(); pins();
   }
   function say() {
-    var n = showing.length, w = showing.filter(function (p) { return p.getAttribute('data-way') === 'walk'; }).length, at = showing.filter(function (p) { return p.hasAttribute('data-at'); }).length, hp = showing.some(function (p) { return p.hasAttribute('data-pick'); });
+    var n = showing.length, w = showing.filter(function (p) { return p.getAttribute('data-way') === 'walk'; }).length, tr = showing.filter(function (p) { return p.getAttribute('data-way') === 'tram'; }).length, at = showing.filter(function (p) { return p.hasAttribute('data-at'); }).length, hp = showing.some(function (p) { return p.hasAttribute('data-pick'); });
     $('#found').textContent = !n ? 'Nothing here within a walk. Try it without Walking distance.' :
-      n + (n === 1 ? ' place' : ' places') + (on(walk) ? ' within a walk' : w ? ', ' + w + ' within a walk' : '') + (hp && !on(only) ? '. Host Picks first, then the nearest' : '');
+      n + (n === 1 ? ' place' : ' places') + (on(walk) ? ' within a walk' : (w ? ', ' + w + ' within a walk' : '') + (tr ? ', ' + (tr === n ? 'all' : tr) + ' by tram' : '')) + (hp && !on(only) ? '. Host Picks first, then the nearest' : '');
     $('#pinned').textContent = at === n ? '' : at + ' of ' + n + (n === 1 ? ' place has' : ' places have') + ' a pin. The list has them all. ';
   }
   function choose(c) {
@@ -113,7 +113,7 @@
     var a = d.split(' · ')[0], m = a.match(/(\d{1,2}) ([A-Z][a-z]+)/), w = a.match(/Every (\w{3})/);
     return m ? [/Until/.test(a) ? 'Until' : / from /.test(a) ? 'From' : a.slice(0, 3), m[1], m[2].slice(0, 3)] : ['Every', w ? w[1] : '', ''];
   }
-  var tidy = function (t) { return t.replace(/(\d)(k?m)\b/g, '$1 $2').replace(/(\d) (min|km|m) (drive|walk|away)/g, '$1&nbsp;$2&nbsp;$3'); };
+  var tidy = function (t) { return t.replace(/(\d)(k?m)\b/g, '$1 $2').replace(/(\d) (min|km|m) (drive|walk|tram|away)/g, '$1&nbsp;$2&nbsp;$3'); };
   function place(l) { var a = (l || '').split(' · '), s = a[0].split(', '); return tidy([s.slice(0, /\d$/.test(s[0]) ? 2 : 1).join(', '), a[1]].filter(Boolean).join(', ')); }
   function item(x) {
     var d = when(x.date), t = x.date.match(/\d{1,2}(?::\d\d)? ?[ap]m(?: and \w+)?/), n = x.name.replace(/"/g, ''), u = function (s) { return (s || '').replace(/&(?!amp;)/g, '&amp;'); };
@@ -153,9 +153,9 @@
     var by = {}, list = [];
     places.concat(eat ? [] : $$('#markets .line')).forEach(function (li, i) {
       var c = li.getAttribute('data-in') || 'see'; if (li.getAttribute('data-sub') !== id || (c === 'see') === !!eat) return;
-      var n = title(li); if (by[n]) { by[n].cats += ' ' + c; return; } list.push(by[n] = { li: li, cats: c, km: +li.getAttribute('data-km') || 99, i: i });
+      var n = title(li); if (by[n]) { by[n].cats += ' ' + c; return; } list.push(by[n] = { li: li, cats: c, min: +li.getAttribute('data-min') || 99, i: i });
     });
-    return list.sort(function (a, b) { return a.km - b.km || a.i - b.i; });
+    return list.sort(function (a, b) { return a.min - b.min || a.i - b.i; });
   }
   function on_now(id) {
     var seen = {}; return $$('#whats-on .ev').filter(function (li) {

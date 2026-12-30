@@ -150,6 +150,14 @@ owner-supplied photo tiles with click-through links + credit line — that's the
 
 Places added 29 December 2026: John Laws Park, Astra Lumina (its own evening ticket, not the daytime sanctuary) and Tarte Beach House. HOTA is 18 min drive everywhere, in events.json too.
 
+### Travel times (owner's request, 30 December 2026)
+
+Places within a walk show the walk from the suite. Everything the tram reaches shows minutes by tram instead of a drive: `data-way="tram"`, `<b>9&nbsp;min tram</b>`. In events.json write `Place · 9 min tram`. Only places the tram doesn't usefully reach keep `min drive`: both airports, Varsity Lakes station, Springbrook, Currumbin, Tallebudgera Creek, Palm Beach, Carrara, the Turf Club and HOTA (20 minutes' walk from the Surfers Paradise stops).
+
+A tram time is the ride from Christine Avenue on Translink's L1 timetable (30 Dec 2026, the longer of the two when trips differ) plus the walk at the other end. Rides: Second Avenue 3, Burleigh Heads 5, Miami 1, Miami North 3, Nobby Beach 6, Mermaid Beach South 8, Mermaid Beach 10, Broadbeach South 13, Broadbeach North 16, Surfers Paradise 22, Cavill Avenue 24, Cypress Avenue 27. Walk: straight line from the stop x 1.3 at 75 m a minute, rounded up, never under 2. Pacific Fair is 13 plus its own page's 500 m walk.
+
+`data-min` on each place orders the lists: the walk, or the tram time plus 5 for the walk to the stop, or the drive plus 30.
+
 `#suburbs` in `explore.html` is a row of five cards: Miami, Nobby Beach, Burleigh Heads, Broadbeach and Surfers, Currumbin. Each `<li data-name>` keeps its photo,
 name, time to its nearest place and, in a hidden `<div>`, its words and photo credit. `site/explore.js` builds the page a card opens from the places already on
 Explore: every `<li>` in the dining guide and markets whose `data-sub` is that name, nearest first, plus events from events.json whose address names the suburb
