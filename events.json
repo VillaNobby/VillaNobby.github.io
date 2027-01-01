@@ -1,26 +1,26 @@
 {
-  "updated": "28 December 2026",
-  "period": "New Year and January",
-  "intro": "New Year&apos;s Eve is on our doorstep, with 500 drones lighting up the sky over North Burleigh Beach at 8:30 pm. The free Miami Twilight NYE starts the party at Thorn Park from 4 pm, and there are fireworks over the beach at Broadbeach and Surfers Paradise at 8 pm and midnight. January belongs to the Magic Millions: beachside polo on Sunday 10 January and the big raceday on Saturday 16 January. Latin music fills Miami Marketta on the 17th, The Cat Empire headline Big Brass Barbeque at HOTA on the 23rd, and Fridays on the Lawn brings free live music from the 15th.",
-  "topPicksTitle": "Top Things To Do This Week (27 Dec to 3 Jan)",
+  "updated": "1 January 2027",
+  "period": "January",
+  "intro": "Two Sunday markets and a free night of line dancing start the year. Then January belongs to the Magic Millions: beachside polo on Sunday 10 January, racehorses on the sand at Surfers Paradise early on Tuesday the 12th, and the big raceday on Saturday 16 January. Latin music fills Miami Marketta on the 17th, The Cat Empire headline Big Brass Barbeque at HOTA on the 23rd, and Fridays on the Lawn brings free live music from the 15th.",
+  "topPicksTitle": "Top Things To Do This Week (1 to 8 Jan)",
   "topPicks": [
     {
-      "date": "Thursday 31 December · North Burleigh Beach",
-      "name": "New Year&apos;s Eve Drone Show",
-      "desc": "500 drones light up the sky from 8:30 pm to 8:45 pm, billed as the Gold Coast&apos;s first New Year&apos;s Eve drone show. Free on the beach for all ages, 650m from the villa.",
-      "href": "https://www.eventbrite.com.au/e/gold-coasts-first-ever-nye-drone-show-free-all-ages-event-tickets-2003648695184"
+      "date": "Sunday 3 January · Broadbeach",
+      "name": "The Coastal Markets",
+      "desc": "Handmade art, fashion, gifts and homewares on the grass beside Kurrawa Beach, 8 am to 2 pm. It is back on Sunday 17 January.",
+      "href": "https://www.whatsongoldcoast.au/All-events/The-Coastal-Markets-Broadbeach"
     },
     {
-      "date": "Thursday 31 December · Thorn Park, Miami",
-      "name": "Miami Twilight NYE",
-      "desc": "The neighbourhood&apos;s own New Year party, about 1 km from the villa. DJs, food trucks and plenty for the kids from 4 pm to 8 pm. Free.",
-      "href": "https://www.whatsongoldcoast.au/All-events/Miami-Twilight-NYE-at-Thorn-Park"
+      "date": "Sunday 3 January · HOTA Parklands",
+      "name": "HOTA Farmers &amp; Artisan Market",
+      "desc": "A Sunday morning ritual: fresh produce, artisan food, handcrafted goods and live music from 6 am to 11:30 am, rain, hail or shine.",
+      "href": "https://experiencegoldcoast.com/events/hota-farmers-and-artisan-market"
     },
     {
-      "date": "Thursday 31 December · Broadbeach and Surfers Paradise",
-      "name": "New Year&apos;s Eve Fireworks",
-      "desc": "Two shows over the ocean, at 8 pm and midnight, at both Kurrawa Beach in Broadbeach and Surfers Paradise Beach. Free, and best reached by public transport.",
-      "href": "https://www.whatsongoldcoast.au/All-events/New-Years-Eve-in-Broadbeach"
+      "date": "Thursday 7 January · Miami Marketta",
+      "name": "Line Dancing at Miami Marketta",
+      "desc": "A free night of line dancing with Western Stomp on the Cargo Stage. Beginners start at 6 pm, improvers at 7 pm, then it is requests and social dancing from 7:30 pm.",
+      "href": "https://www.miamimarketta.com/ticketed-events/linedancingjan7"
     },
     {
       "date": "Daily from 10 am · HOTA Gallery",
@@ -31,43 +31,13 @@
   ],
   "events": [
     {
-      "date": "Thursday 31 December · 8:30 pm to 8:45 pm",
-      "name": "New Year&apos;s Eve Drone Show",
-      "desc": "500 drones light up the sky over North Burleigh Beach, billed as the Gold Coast&apos;s first New Year&apos;s Eve drone show. Watching from the beach is free for all ages, with kids&apos; entertainment and live music beforehand.",
-      "location": "North Burleigh Surf Club, 293 The Esplanade, Miami · 650m walk",
+      "date": "Sunday 3 January, 8 am to 2 pm · Broadbeach",
+      "name": "The Coastal Markets",
+      "desc": "Handmade art, fashion, gifts and homewares on the grass beside Kurrawa Beach, 8 am to 2 pm. It is back on Sunday 17 January.",
+      "location": "Kurrawa Park in Broadbeach",
       "cost": "Free entry",
-      "href": "https://www.eventbrite.com.au/e/gold-coasts-first-ever-nye-drone-show-free-all-ages-event-tickets-2003648695184",
-      "img": "https://images.unsplash.com/photo-1685622729685-bc6fc9e5f8e8?w=600&h=360&fit=crop&crop=focalpoint&fp-x=0.43&fp-y=0.3&fp-z=1.3",
-      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Thursday 31 December · Thorn Park, Miami",
-      "name": "Miami Twilight NYE",
-      "desc": "A free, easygoing New Year&apos;s Eve by the beach, 4 pm to 8 pm, with DJs, food trucks, face painting and a bubble zone. There are no fireworks in the park itself, but you can watch the Broadbeach and Surfers Paradise displays along the coastline.",
-      "location": "Thorn Park, Marine Parade, Miami · about 1 km away",
-      "cost": "Free entry",
-      "href": "https://www.whatsongoldcoast.au/All-events/Miami-Twilight-NYE-at-Thorn-Park",
-      "img": "https://images.unsplash.com/photo-1668117778398-3ad69811d65d?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Thursday 31 December · 8 pm and midnight",
-      "name": "New Year&apos;s Eve Fireworks",
-      "desc": "See in 2027 with your feet in the sand. Fireworks light up both Kurrawa Beach in Broadbeach and Surfers Paradise Beach, twice in the one night. Parking is limited, so leave the car behind.",
-      "location": "Broadbeach and Surfers Paradise · from 22 min tram",
-      "cost": "Free entry",
-      "href": "https://www.whatsongoldcoast.au/All-events/New-Years-Eve-in-Surfers-Paradise",
-      "img": "https://images.unsplash.com/photo-1566571688621-2dca2366154e?w=600&h=360&fit=crop",
-      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
-    },
-    {
-      "date": "Until 2 May · HOTA Gallery",
-      "name": "Brickman Wonders of the World",
-      "desc": "More than 45 landmarks in LEGO bricks, including the Empire State Building, the Taj Mahal and the Great Wall of China. Open daily from 10 am, with last entry at 3 pm. Allow about an hour.",
-      "location": "HOTA, Surfers Paradise · 18 min drive",
-      "cost": "From $17",
-      "href": "https://hota.com.au/events/brickman-wonders-of-the-world",
-      "img": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&h=360&fit=crop",
+      "href": "https://www.whatsongoldcoast.au/All-events/The-Coastal-Markets-Broadbeach",
+      "img": "https://images.unsplash.com/photo-1792457637681-b41c80fd0a77?w=600&h=360&fit=crop",
       "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     },
     {
@@ -81,6 +51,26 @@
       "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     },
     {
+      "date": "Thursday 7 January, 6 pm to 9 pm · Miami Marketta",
+      "name": "Line Dancing at Miami Marketta",
+      "desc": "A free night of line dancing with Western Stomp on the Cargo Stage. Beginners start at 6 pm, improvers at 7 pm, then it is requests and social dancing from 7:30 pm.",
+      "location": "Miami Marketta, Miami · 8 min tram",
+      "cost": "Free entry",
+      "href": "https://www.miamimarketta.com/ticketed-events/linedancingjan7",
+      "img": "https://images.unsplash.com/photo-1649639763329-dccbd16fbf4d?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Until 2 May · HOTA Gallery",
+      "name": "Brickman Wonders of the World",
+      "desc": "More than 45 landmarks in LEGO bricks, including the Empire State Building, the Taj Mahal and the Great Wall of China. Open daily from 10 am, with last entry at 3 pm. Allow about an hour.",
+      "location": "HOTA, Surfers Paradise · 18 min drive",
+      "cost": "From $17",
+      "href": "https://hota.com.au/events/brickman-wonders-of-the-world",
+      "img": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
       "date": "Sunday 10 January · The Spit, Main Beach",
       "name": "Magic Millions Polo &amp; Showjumping",
       "desc": "Polo, showjumping and serious summer style beside the Broadwater, with Nacho Figueras and Zara and Mike Tindall on the guest list. Gates open at 8 am, and free shuttles run from Broadbeach and Surfers Paradise.",
@@ -88,6 +78,16 @@
       "cost": "Ticketed",
       "href": "https://www.magicmillionspolo.com.au/event-information/",
       "img": "https://images.unsplash.com/photo-1516756953057-acad3b3d8d2d?w=600&h=360&fit=crop",
+      "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
+    },
+    {
+      "date": "Tuesday 12 January, 6 am to 9:30 am · Surfers Paradise",
+      "name": "Magic Millions Barrier Draw",
+      "desc": "Racehorses canter along the sand in three runs, planned for 6:30, 7:30 and 8:20 am. On stage, each horse in the two biggest races is drawn its starting gate for Raceday on the 16th.",
+      "location": "Surfers Paradise foreshore · 28 min tram",
+      "cost": "Free entry",
+      "href": "https://www.magicmillions.com.au/calendar/2027-tab-magic-millions-barrier-draw/",
+      "img": "https://images.unsplash.com/photo-1759570223114-907a9f39e6fb?w=600&h=360&fit=crop",
       "fallback": "https://images.unsplash.com/photo-1474899351970-ee05f7dd1334?w=600&h=360&fit=crop"
     },
     {

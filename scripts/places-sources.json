@@ -1973,31 +1973,6 @@
    }
   ]
  },
- "event: New Year's Eve Drone Show": {
-  "checked": "30 December 2026",
-  "words from": [
-   "https://www.eventbrite.com.au/e/gold-coasts-first-ever-nye-drone-show-free-all-ages-event-tickets-2003648695184"
-  ]
- },
- "event: Miami Twilight NYE": {
-  "checked": "30 December 2026",
-  "words from": [
-   "https://www.whatsongoldcoast.au/All-events/Miami-Twilight-NYE-at-Thorn-Park",
-   "https://www.miamitwilightnye.com.au/",
-   "https://miamitwilightnye.com.au/faqs/",
-   "https://experiencegoldcoast.com/blog/celebrate-new-years-eve-on-the-gold-coast"
-  ]
- },
- "event: New Year's Eve Fireworks": {
-  "checked": "30 December 2026",
-  "words from": [
-   "https://experiencegoldcoast.com/blog/celebrate-new-years-eve-on-the-gold-coast",
-   "https://www.whatsongoldcoast.au/nye",
-   "https://www.whatsongoldcoast.au/All-events/New-Years-Eve-in-Broadbeach",
-   "https://www.whatsongoldcoast.au/All-events/New-Years-Eve-in-Surfers-Paradise",
-   "https://goldcoastinfo.net/gold-coast-new-years-eve-fireworks-2026-every-display-and-how-to-get-there-by-tram/"
-  ]
- },
  "event: Brickman Wonders of the World": {
   "checked": "30 December 2026",
   "words from": [
@@ -2053,5 +2028,29 @@
    "https://hota.com.au/events/abba-thank-you-for-the-music",
    "https://hota.com.au/visit/our-precinct"
   ]
+ },
+ "event: The Coastal Markets": {
+  "checked": "1 January 2027",
+  "words from": [
+   "https://www.whatsongoldcoast.au/All-events/The-Coastal-Markets-Broadbeach",
+   "https://thecoastalmarkets.com.au/",
+   "https://goodwillprojects.com.au/markets/the-coastal-markets/"
+  ],
+  "picture": "https://unsplash.com/photos/dz69JnpFbp0"
+ },
+ "event: Line Dancing at Miami Marketta": {
+  "checked": "1 January 2027",
+  "words from": [
+   "https://www.miamimarketta.com/ticketed-events/linedancingjan7"
+  ],
+  "picture": "https://unsplash.com/photos/wkH4ugpF4ek"
+ },
+ "event: Magic Millions Barrier Draw": {
+  "checked": "1 January 2027",
+  "words from": [
+   "https://www.magicmillions.com.au/calendar/2027-tab-magic-millions-barrier-draw/",
+   "https://experiencegoldcoast.com/events/tab-magic-millions-barrier-draw"
+  ],
+  "picture": "https://unsplash.com/photos/uwtUCoLN7tc"
  }
 }
